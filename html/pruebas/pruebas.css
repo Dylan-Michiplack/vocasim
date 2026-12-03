@@ -1,0 +1,18 @@
+/* Estilos de las páginas de pruebas */
+.pruebas-body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; background: #F6F7FB; color: #1D2433; }
+.pruebas-body h1 { font-size: 22px; margin: 0 0 4px; }
+.pruebas-body .lead { margin: 0 0 16px; color: #3D4560; }
+#panel-pruebas { position: relative; z-index: 5; background: #FFFFFF; color: #1D2433; border-bottom: 3px solid #3B4CCA;
+  padding: 12px 16px; font: 14px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; max-height: 70vh; overflow: auto; }
+#panel-pruebas.mini #resultado { display: none; }
+#panel-pruebas .titulo { margin: 0 0 8px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+#panel-pruebas button { font: inherit; padding: 4px 10px; border: 1px solid #3B4CCA; background: #FFFFFF; color: #3B4CCA; border-radius: 6px; cursor: pointer; }
+.resumen { font-weight: 700; padding: 8px 12px; border-radius: 8px; margin: 0 0 10px; }
+.resumen.ok { background: #E3F4EA; color: #14532D; }
+.resumen.ko { background: #FDE8E8; color: #7F1D1D; }
+#resultado table { width: 100%; border-collapse: collapse; background: #FFFFFF; font-size: 13px; }
+#resultado th, #resultado td { border: 1px solid #D5D9E8; padding: 6px 8px; text-align: left; vertical-align: top; }
+#resultado th { background: #EEF0FA; }
+#resultado tr.ok td:nth-child(4) { color: #14532D; font-weight: 700; }
+#resultado tr.ko td { background: #FFF5F5; }
+#resultado tr.ko td:nth-child(4) { color: #7F1D1D; font-weight: 700; }

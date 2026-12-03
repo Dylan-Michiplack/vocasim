@@ -1,0 +1,13 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><link rel="stylesheet" href="proto.css">
+<style>.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.kpi b{display:block;font-size:26px;margin-top:4px}.kpi span{color:var(--ink2);font-size:13px}.filters{display:flex;gap:12px;margin-bottom:14px}.filters select,.filters input{max-width:200px}.filters input{max-width:280px}
+.foot{font-size:12px;color:var(--ink2);margin-top:12px}</style>
+<div class="top"><div class="brand"><img src="logo.svg" alt="">VocaSim</div><nav><a class="on" href="#">Panel</a><a href="#">Asignaciones</a><a href="#">Consentimientos</a></nav><div class="user"><span class="lang">ES | EN</span><span>Ana G. (Tutora)</span><div class="av">AG</div></div></div>
+<main><h1>Resultados de mis estudiantes · I.E. San Martín</h1><p class="sub">Solo ves a los estudiantes de tu colegio. Cada acceso a un reporte queda registrado.</p>
+<div class="kpis"><div class="card kpi"><span>Simulaciones completadas</span><b>42 de 60</b></div><div class="card kpi"><span>Estudiantes con afinidad alta</span><b>38 %</b></div><div class="card kpi"><span>Carrera más explorada</span><b>Ing. de Software</b></div><div class="card kpi"><span>Consentimientos pendientes</span><b>2</b></div></div>
+<div class="card"><div class="filters"><select><option>Grado: 5.º</option></select><select><option>Sección: todas</option></select><input placeholder="Buscar estudiante…"><span style="flex:1"></span><span class="btn sm">Asignar simulación</span></div>
+<table><thead><tr><th>Estudiante</th><th>Grado y sección</th><th>Última carrera</th><th>Afinidad</th><th>Acción</th></tr></thead><tbody>
+<tr><td>Lucía Torres</td><td>5.º A</td><td>Ingeniería de Software</td><td><span class="badge alta">Alta · 82.5</span></td><td><a href="#">Ver reporte</a></td></tr>
+<tr><td>Diego Salas</td><td>5.º A</td><td>Medicina Humana</td><td><span class="badge media">Media · 61.0</span></td><td><a href="#">Ver reporte</a></td></tr>
+<tr><td>Valeria Ríos</td><td>5.º B</td><td>Ingeniería de Software</td><td><span class="badge baja">Baja · 44.5</span></td><td><a href="#">Ver reporte</a></td></tr>
+<tr><td>Mateo Chávez</td><td>5.º B</td><td>—</td><td style="color:var(--ink2)">Sin simulaciones</td><td>—</td></tr></tbody></table>
+<p class="foot">Los reportes se abren en modo solo lectura (RF-30). Los datos de los estudiantes no se exportan.</p></div></main></html>

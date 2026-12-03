@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocaSim – Prueba tu futura carrera antes de elegirla</title>
+  <meta name="description" content="VocaSim es una plataforma web de simulación vocacional: los estudiantes de 4.º y 5.º de secundaria viven tareas reales de una carrera y obtienen un índice de afinidad explicable.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="VocaSim, ir al inicio">
+        <img src="img/logo.svg" alt="" width="36" height="36"><span>VocaSim</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu" data-i18n-aria="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Principal">
+        <a href="#como-funciona" data-i18n="nav.how">Cómo funciona</a>
+        <a href="#para-quien" data-i18n="nav.who">Para quién</a>
+        <a href="#afinidad" data-i18n="nav.affinity">Índice de afinidad</a>
+        <a href="#carreras" data-i18n="nav.careers">Carreras</a>
+        <a href="#faq" data-i18n="nav.faq">Preguntas</a>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="nav-admin" data-open="admin" data-i18n="nav.admin">Administrador</button>
+        <button type="button" class="btn btn-ghost" data-open="login" data-i18n="nav.login">Ingresar</button>
+        <a class="btn btn-primary" href="#demo" data-i18n="nav.demo">Solicitar demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Orientación vocacional basada en la práctica</p>
+          <h1 data-i18n="hero.title">Prueba tu futura carrera antes de elegirla</h1>
+          <p class="lead" data-i18n="hero.lead">En VocaSim, los estudiantes de 4.º y 5.º de secundaria viven un día de trabajo en una carrera, resuelven tareas reales en simulaciones 2D y reciben un índice de afinidad que explica en qué les fue bien y en qué tuvieron dificultades.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#demo" data-i18n="hero.cta1">Solicitar una demo para mi colegio</a>
+            <a class="btn btn-ghost btn-lg" href="#como-funciona" data-i18n="hero.cta2">Ver cómo funciona</a>
+          </div>
+          <ul class="hero-points">
+            <li data-i18n="hero.p1">Sin instalar nada: funciona en el navegador</li>
+            <li data-i18n="hero.p2">Una simulación cabe en una sesión de clase</li>
+            <li data-i18n="hero.p3">Disponible en español e inglés</li>
+          </ul>
+        </div>
+        <img class="hero-img" src="img/hero.svg" alt="Ventana de una simulación 2D de VocaSim con una tarea y el índice de afinidad 82.5" data-i18n-alt="hero.alt" width="560" height="420">
+      </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section class="problem" aria-labelledby="problem-title">
+      <div class="container problem-grid">
+        <div class="stat">
+          <span class="stat-number">60 %</span>
+          <p data-i18n="problem.stat">de los jóvenes egresados universitarios cambiaría de carrera o de institución si pudiera.</p>
+          <p class="source" data-i18n="problem.source">Fuente: investigación de Gustavo Yamada (Universidad del Pacífico), citada por RPP Noticias (2015).</p>
+        </div>
+        <div>
+          <h2 id="problem-title" data-i18n="problem.title">Elegir carrera no debería ser una apuesta</h2>
+          <p data-i18n="problem.text">Hoy la orientación vocacional se basa en folletos, charlas y tests de preguntas. Los estudiantes deciden sin haber probado nunca las tareas reales de una profesión, y los tutores no tienen evidencia práctica para orientarlos. VocaSim cambia eso con experiencias prácticas y resultados medibles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" class="section" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title" class="section-title" data-i18n="how.title">Cómo funciona</h2>
+        <p class="section-lead" data-i18n="how.lead">Cuatro pasos, dentro del horario de tutoría.</p>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <h3 data-i18n="how.s1.t">Explora</h3>
+            <p data-i18n="how.s1.d">El estudiante ingresa con el código de su colegio y revisa el catálogo de carreras.</p>
+          </li>
+          <li class="card step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <h3 data-i18n="how.s2.t">Simula</h3>
+            <p data-i18n="how.s2.d">Vive un día de trabajo en un escenario 2D: elige opciones, hace clic y arrastra elementos para resolver 6 tareas.</p>
+          </li>
+          <li class="card step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <h3 data-i18n="how.s3.t">Entiende</h3>
+            <p data-i18n="how.s3.d">Recibe su índice de afinidad y un reporte con sus fortalezas y dificultades, descargable en PDF.</p>
+          </li>
+          <li class="card step">
+            <span class="step-n" aria-hidden="true">4</span>
+            <h3 data-i18n="how.s4.t">Conversa</h3>
+            <p data-i18n="how.s4.d">Revisa los resultados con su tutor, que lo orienta con datos concretos y no solo con impresiones.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PARA QUIÉN -->
+    <section id="para-quien" class="section alt" aria-labelledby="who-title">
+      <div class="container">
+        <h2 id="who-title" class="section-title" data-i18n="who.title">Para quién es VocaSim</h2>
+        <div class="grid-4">
+          <article class="card who">
+            <div class="who-icon" aria-hidden="true">🎓</div>
+            <h3 data-i18n="who.st.t">Estudiantes</h3>
+            <p data-i18n="who.st.d">Descubren antes de postular si una carrera les gusta y se les da bien, y eligen con menos ansiedad.</p>
+          </article>
+          <article class="card who">
+            <div class="who-icon" aria-hidden="true">🧭</div>
+            <h3 data-i18n="who.tu.t">Tutores y psicólogos</h3>
+            <p data-i18n="who.tu.d">Orientan con evidencia comparable por sección, asignan simulaciones y ahorran tiempo.</p>
+          </article>
+          <article class="card who">
+            <div class="who-icon" aria-hidden="true">🏫</div>
+            <h3 data-i18n="who.sc.t">Colegios</h3>
+            <p data-i18n="who.sc.d">Diferencian su servicio de orientación vocacional con una suscripción anual por estudiante.</p>
+          </article>
+          <article class="card who">
+            <div class="who-icon" aria-hidden="true">🏛️</div>
+            <h3 data-i18n="who.un.t">Universidades</h3>
+            <p data-i18n="who.un.d">Publican sus carreras sin programar y reciben postulantes mejor informados y estadísticas anónimas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFINIDAD -->
+    <section id="afinidad" class="section" aria-labelledby="aff-title">
+      <div class="container aff-grid">
+        <div>
+          <h2 id="aff-title" class="section-title left" data-i18n="aff.title">Un resultado que se puede explicar</h2>
+          <p data-i18n="aff.text">El índice de afinidad (de 0 a 100) combina lo que al estudiante se le da bien y lo que le gusta:</p>
+          <ul class="checks">
+            <li><strong data-i18n="aff.d.t">Desempeño (60 %):</strong> <span data-i18n="aff.d.d">el puntaje de cada tarea, con un ajuste si se excede el tiempo límite.</span></li>
+            <li><strong data-i18n="aff.i.t">Interés (40 %):</strong> <span data-i18n="aff.i.d">cuánto le gustó cada tarea, en una escala de 1 a 5.</span></li>
+            <li><strong data-i18n="aff.l.t">Nivel:</strong> <span data-i18n="aff.l.d">Alta (75 o más), Media (50 a 74.99) o Baja (menos de 50). Cada universidad puede ajustar estos umbrales.</span></li>
+          </ul>
+          <p class="note" data-i18n="aff.note">El resultado es orientativo: no es un diagnóstico psicológico ni reemplaza la orientación de un profesional.</p>
+        </div>
+        <figure class="card aff-card" aria-labelledby="aff-cap">
+          <figcaption id="aff-cap" data-i18n="aff.example">Ejemplo: Lucía, Ingeniería de Software</figcaption>
+          <div class="meter"><span data-i18n="aff.perf">Desempeño</span><div class="bar"><i style="width:87.5%"></i></div><b>87.5</b></div>
+          <div class="meter"><span data-i18n="aff.int">Interés</span><div class="bar"><i class="amber" style="width:75%"></i></div><b>75.0</b></div>
+          <div class="meter total"><span data-i18n="aff.total">Afinidad</span><div class="bar"><i class="green" style="width:82.5%"></i></div><b>82.5</b></div>
+          <p class="formula">0.6 × 87.5 + 0.4 × 75.0 = <strong>82.5</strong> → <span class="badge" data-i18n="aff.high">Alta</span></p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CARRERAS -->
+    <section id="carreras" class="section alt" aria-labelledby="car-title">
+      <div class="container">
+        <h2 id="car-title" class="section-title" data-i18n="car.title">Carreras disponibles</h2>
+        <div class="grid-3">
+          <article class="card career">
+            <div class="career-band sw" aria-hidden="true">&lt;/&gt;</div>
+            <h3 data-i18n="car.sw.t">Ingeniería de Software</h3>
+            <p data-i18n="car.sw.d">Atiende el error de un cliente, prioriza un sprint en un tablero Kanban y revisa código con tu equipo.</p>
+            <p class="tags"><span data-i18n="car.tasks">6 tareas</span><span>20–30 min</span></p>
+          </article>
+          <article class="card career">
+            <div class="career-band md" aria-hidden="true">✚</div>
+            <h3 data-i18n="car.md.t">Medicina Humana</h3>
+            <p data-i18n="car.md.d">Recibe a un paciente, interpreta sus síntomas y decide qué exámenes pedir en una consulta simulada.</p>
+            <p class="tags"><span data-i18n="car.tasks">6 tareas</span><span>20–30 min</span></p>
+          </article>
+          <article class="card career soon">
+            <h3 data-i18n="car.soon.t">Más carreras pronto</h3>
+            <p data-i18n="car.soon.d">Las universidades en convenio publican nuevas simulaciones sin cambiar el sistema.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACIDAD -->
+    <section class="section privacy" aria-labelledby="priv-title">
+      <div class="container priv-grid">
+        <div class="priv-icon" aria-hidden="true">🔒</div>
+        <div>
+          <h2 id="priv-title" data-i18n="priv.title">Cuidamos los datos de los estudiantes</h2>
+          <p data-i18n="priv.text">Tratamos los datos solo para la orientación vocacional y conforme a la Ley N.° 29733. Los estudiantes menores de 14 años necesitan el consentimiento de su apoderado, cada tutor ve únicamente a los estudiantes de su colegio y las universidades solo reciben estadísticas anónimas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title" class="section-title" data-i18n="faq.title">Preguntas frecuentes</h2>
+        <details class="faq">
+          <summary data-i18n="faq.q1">¿Qué se necesita para usar VocaSim?</summary>
+          <p data-i18n="faq.a1">Solo un navegador actualizado (Chrome, Edge o Firefox) y conexión a internet. No hay que instalar nada en los laboratorios del colegio.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q2">¿Cuánto dura una simulación?</summary>
+          <p data-i18n="faq.a2">Entre 20 y 30 minutos. Además, se puede pausar y continuar después sin perder el avance.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q3">¿El resultado decide la carrera del estudiante?</summary>
+          <p data-i18n="faq.a3">No. El índice de afinidad es orientativo y sirve para conversar con el tutor; la decisión siempre es del estudiante.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q4">¿Cómo accede un estudiante?</summary>
+          <p data-i18n="faq.a4">Se registra con el código que entrega su colegio. Si tiene menos de 14 años, su cuenta se activa cuando el colegio registra el consentimiento de su apoderado.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo" class="section demo" aria-labelledby="demo-title">
+      <div class="container demo-grid">
+        <div>
+          <h2 id="demo-title" data-i18n="demo.title">Lleva VocaSim a tu colegio</h2>
+          <p data-i18n="demo.text">Déjanos tus datos y prepararemos una demostración para el equipo de tutoría de tu colegio.</p>
+        </div>
+        <form class="card demo-form" id="demo-form" novalidate>
+          <div id="demo-fields">
+            <label for="f-name" data-i18n="demo.name">Nombre y apellido</label>
+            <input id="f-name" name="nombre" autocomplete="name" required>
+            <label for="f-school" data-i18n="demo.school">Colegio</label>
+            <input id="f-school" name="colegio" autocomplete="organization" required>
+            <label for="f-email" data-i18n="demo.email">Correo electrónico</label>
+            <input id="f-email" name="correo" type="email" autocomplete="email" required>
+            <label for="f-role" data-i18n="demo.role">Cargo</label>
+            <select id="f-role" name="cargo">
+              <option value="director" data-i18n="demo.r1">Director(a) académico(a)</option>
+              <option value="tutor" data-i18n="demo.r2">Tutor(a) o psicólogo(a)</option>
+              <option value="otro" data-i18n="demo.r3">Otro</option>
+            </select>
+            <p class="form-error" id="form-error" role="alert" hidden data-i18n="demo.error">Completa tu nombre, tu colegio y un correo válido.</p>
+            <button class="btn btn-primary btn-lg" type="submit" data-i18n="demo.send">Probar la demo</button>
+            <p class="hint" data-i18n="demo.hint">Al enviar entrarás de inmediato a una demostración interactiva.</p>
+          </div>
+</form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand small"><img src="img/logo.svg" alt="" width="28" height="28"><span>VocaSim</span></div>
+      <p data-i18n="footer.text">VocaSim es un producto de EduSim Tech Solutions, proyecto académico del curso 1ASI0771 Diseño y Patrones de Software (UPC, 2026).</p>
+      <nav aria-label="Legal">
+        <button type="button" class="link" data-open="terms" data-i18n="footer.terms">Términos y condiciones</button>
+      </nav>
+    </div>
+  </footer>
+
+
+  <dialog id="login" aria-labelledby="login-title">
+    <h2 id="login-title" data-i18n="login.title">Ingresar a VocaSim</h2>
+    <p class="hint" data-i18n="login.text">Modo demostración. Estudiantes: escribe cualquier correo y contraseña.</p>
+    <p class="hint teacher-hint" id="login-teacher-hint" data-i18n="login.teacherHint">Profesor del Colegio Max Planck: profesor@maxplanck.edu.pe · contraseña maxplanck.</p>
+    <p class="hint admin-hint" id="login-admin-hint" hidden data-i18n="login.adminHint">Cuenta de administrador de universidad: dylan@vocasim.pe · contraseña dypa.</p>
+    <form id="login-form" class="demo-form" novalidate>
+      <label for="l-email" data-i18n="demo.email">Correo electrónico</label>
+      <input id="l-email" name="correo" autocomplete="username" required>
+      <label for="l-pass" data-i18n="login.pass">Contraseña</label>
+      <input id="l-pass" name="clave" type="password" autocomplete="current-password" required>
+      <p class="form-error" id="login-error" role="alert" hidden data-i18n="login.error">Escribe un correo y una contraseña.</p>
+      <p class="form-error" id="login-admin-error" role="alert" hidden data-i18n="login.adminError">La contraseña no es correcta para esta cuenta.</p>
+      <div class="ok-actions">
+        <button class="btn btn-primary" type="submit" data-i18n="login.cta">Entrar a la demo</button>
+        <button class="btn btn-ghost" type="button" id="login-close" data-i18n="login.close">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="terms" aria-labelledby="terms-title">
+    <h2 id="terms-title" data-i18n="terms.title">Términos y condiciones de uso (versión 1.0)</h2>
+    <ul>
+      <li data-i18n="terms.1">Objeto: VocaSim ofrece simulaciones vocacionales con fines exclusivamente orientativos.</li>
+      <li data-i18n="terms.2">Cuentas: son personales e intransferibles; los estudiantes se registran con el código de su colegio.</li>
+      <li data-i18n="terms.3">Menores de edad: los menores de 14 años requieren el consentimiento de su padre, madre o tutor legal, registrado por el colegio.</li>
+      <li data-i18n="terms.4">Naturaleza del resultado: el índice de afinidad no es un diagnóstico psicológico ni garantiza el éxito académico o profesional.</li>
+      <li data-i18n="terms.5">Privacidad: los datos se tratan solo para la orientación vocacional, conforme a la Ley N.° 29733; el titular puede ejercer sus derechos ARCO desde la plataforma.</li>
+      <li data-i18n="terms.6">Ley aplicable: estos términos se rigen por las leyes de la República del Perú.</li>
+    </ul>
+    <form method="dialog"><button class="btn btn-primary" data-i18n="terms.close">Cerrar</button></form>
+  </dialog>
+
+
+  <div id="app" class="app" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="app-who">
+    <header class="app-bar">
+      <div class="container app-bar-inner">
+        <div class="brand"><img src="img/logo.svg" alt="" width="32" height="32"><span>VocaSim</span></div>
+        <div class="app-user"><strong id="app-who"></strong><span id="app-sub"></span></div>
+        <div class="app-bar-actions">
+          <div class="lang" role="group" aria-label="Idioma / Language">
+            <button type="button" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="app-exit">Salir de la demo</button>
+        </div>
+      </div>
+    </header>
+    <main id="app-view" class="container app-view"></main>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/afinidad.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/resultados.js"></script>
+  <script src="js/demo.js"></script>
+  <script>
+    /* Modo de pruebas: solo se activa al abrir index.html?pruebas=integracion (lo hace pruebas/integracion.html). */
+    if (/[?&]pruebas=integracion\b/.test(location.search)) {
+      ['pruebas/runner.js', 'pruebas/integracion.js'].reduce(function (prev, src) {
+        return prev.then(function () {
+          return new Promise(function (ok) { var s = document.createElement('script'); s.src = src; s.onload = ok; document.body.appendChild(s); });
+        });
+      }, Promise.resolve());
+    }
+  </script>
+</body>
+</html>

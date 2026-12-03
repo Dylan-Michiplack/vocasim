@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocaSim · Pruebas unitarias</title>
+  <link rel="stylesheet" href="pruebas.css">
+</head>
+<body class="pruebas-body">
+  <h1>VocaSim · Pruebas unitarias</h1>
+  <p class="lead">Regla de afinidad y calificadores (<code>js/afinidad.js</code>), catálogo y rol de administrador (<code>js/catalogo.js</code>), resultados y profesor (<code>js/resultados.js</code>) y recursos de idioma (<code>js/i18n.js</code>, O01 y O02 de la Tabla 28). Se ejecutan al abrir esta página, sin servidor ni instalación.</p>
+  <div id="resultado"><p>Ejecutando…</p></div>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/afinidad.js"></script>
+  <script src="../js/catalogo.js"></script>
+  <script src="../js/resultados.js"></script>
+  <script src="runner.js"></script>
+  <script src="unitarias.js"></script>
+  <script>window.Pruebas.ejecutar('resultado');</script>
+</body>
+</html>

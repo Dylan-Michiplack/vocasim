@@ -1,0 +1,2199 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocaSim – Prueba tu futura carrera antes de elegirla</title>
+  <meta name="description" content="VocaSim es una plataforma web de simulación vocacional: los estudiantes de 4.º y 5.º de secundaria viven tareas reales de una carrera y obtienen un índice de afinidad explicable.">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJWb2NhU2ltIj4KICA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMiIgZmlsbD0iIzNCNENDQSIvPgogIDxwYXRoIGQ9Ik0xMiAxNCBMMjQgMzYgTDM2IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzYiIGN5PSIxNCIgcj0iNC41IiBmaWxsPSIjRkZCNTQ3Ii8+Cjwvc3ZnPgo=" type="image/svg+xml">
+  <style>
+/* VocaSim – Landing Page
+   Paleta con contraste WCAG 2.1 AA (texto principal sobre fondo ≥ 4.5:1). */
+:root {
+  --primary: #3B4CCA;
+  --primary-dark: #2C3A9E;
+  --accent: #FFB547;
+  --ink: #1D2433;
+  --ink-2: #4A5170;
+  --bg: #FFFFFF;
+  --bg-alt: #F4F6FC;
+  --line: #DDE2F1;
+  --green: #2E7D32;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(29, 36, 51, .08);
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 17px; }
+img { max-width: 100%; height: auto; }
+a { color: var(--primary); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.2rem; }
+.container { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.narrow { width: min(820px, 100% - 40px); }
+
+.skip-link { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
+.skip-link:focus { left: 12px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: .65em 1.2em; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid transparent; cursor: pointer; font: inherit; font-weight: 600; }
+.btn-lg { padding: .85em 1.5em; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-ghost { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn-ghost:hover { background: #EEF0FF; }
+.link { background: none; border: 0; color: #fff; text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Encabezado */
+.site-header { position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); z-index: 50; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
+.brand.small { font-size: 1.1rem; color: #fff; }
+.nav { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.nav .btn { padding: .55em 1.05em; }
+.nav > a:not(.btn) { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: .92rem; }
+.nav > a:not(.btn):hover { color: var(--primary); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang button { border: 0; background: transparent; padding: 6px 10px; font: inherit; font-size: .85rem; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.menu-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+.menu-toggle span { display: block; width: 24px; height: 3px; background: var(--ink); margin: 4px 0; border-radius: 2px; }
+
+/* Hero */
+.hero { background: linear-gradient(180deg, #EEF1FF 0%, #FFFFFF 100%); padding: 72px 0 56px; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--primary); font-size: .85rem; margin: 0 0 12px; }
+.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 36em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 20px; }
+.hero-points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--ink-2); font-size: .95rem; }
+.hero-points li::before { content: "✓"; color: var(--green); font-weight: 800; margin-right: 6px; }
+
+/* Problema */
+.problem { background: var(--ink); color: #fff; padding: 56px 0; }
+.problem-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: center; }
+.stat-number { display: block; font-size: clamp(3rem, 7vw, 4.6rem); font-weight: 800; color: var(--accent); line-height: 1; }
+.stat p { margin: 10px 0 0; }
+.source { font-size: .85rem; color: #C5CAE9; }
+.problem p { color: #E6E9F5; }
+
+/* Secciones */
+.section { padding: 80px 0; }
+.section.alt { background: var(--bg-alt); }
+.section-title { text-align: center; }
+.section-title.left { text-align: left; }
+.section-lead { text-align: center; color: var(--ink-2); margin: -4px 0 36px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.step-n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; margin-bottom: 12px; }
+.step p, .who p, .career p { color: var(--ink-2); margin: 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+.who-icon { font-size: 2rem; margin-bottom: 8px; }
+
+/* Afinidad */
+.aff-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.checks { padding-left: 1.2em; }
+.checks li { margin-bottom: 8px; }
+.note { background: #FFF7E8; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 8px; font-size: .95rem; }
+.aff-card figcaption { font-weight: 700; margin-bottom: 16px; }
+.meter { display: grid; grid-template-columns: 100px 1fr 48px; align-items: center; gap: 12px; margin: 12px 0; }
+.meter .bar { height: 12px; background: #E8EBF6; border-radius: 999px; overflow: hidden; }
+.meter .bar i { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
+.meter .bar i.amber { background: var(--accent); }
+.meter .bar i.green { background: var(--green); }
+.meter.total { font-weight: 700; }
+.formula { margin: 18px 0 0; color: var(--ink-2); }
+.badge { display: inline-block; background: var(--green); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: .9rem; }
+
+/* Carreras */
+.career-band { height: 110px; border-radius: 12px; margin-bottom: 16px; display: grid; place-items: center; font-size: 2.4rem; font-weight: 800; color: #fff; }
+.career-band.sw { background: linear-gradient(135deg, #3B4CCA, #6C7BFF); }
+.career-band.md { background: linear-gradient(135deg, #00897B, #4DB6AC); }
+.tags { display: flex; gap: 8px; margin-top: 14px !important; }
+.tags span { background: #EEF0FF; color: var(--primary-dark); border-radius: 999px; padding: 3px 12px; font-size: .85rem; font-weight: 600; }
+.career.soon { border-style: dashed; box-shadow: none; display: flex; flex-direction: column; justify-content: center; text-align: center; background: transparent; }
+
+/* Privacidad */
+.privacy { padding: 56px 0; }
+.priv-grid { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; background: #EEF1FF; border-radius: var(--radius); padding: 32px; }
+.priv-icon { font-size: 3rem; }
+
+/* FAQ */
+.faq { border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; margin-bottom: 12px; background: #fff; }
+.faq summary { cursor: pointer; font-weight: 600; padding: 14px 0; }
+.faq p { margin: 0 0 16px; color: var(--ink-2); }
+
+/* Demo */
+.demo { background: linear-gradient(135deg, var(--primary) 0%, #5A67E8 100%); color: #fff; }
+.demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.demo p { color: #EEF0FF; }
+.demo-form { color: var(--ink); display: grid; gap: 6px; }
+.demo-form label { font-weight: 600; font-size: .95rem; margin-top: 8px; }
+.demo-form input, .demo-form select { font: inherit; padding: 10px 12px; border: 1px solid #B9C0DA; border-radius: 10px; }
+.demo-form button { margin-top: 14px; }
+.form-error { color: #B3261E !important; margin: 6px 0 0; font-weight: 600; }
+.hint { color: var(--ink-2) !important; font-size: .85rem; margin: 6px 0 0; }
+
+.ok-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin-top: 16px; }
+.ok-actions form { margin: 0; }
+#login .demo-form { margin-top: 8px; }
+
+/* Demostración interactiva */
+body.app-open { overflow: hidden; }
+.app { position: fixed; inset: 0; z-index: 200; background: var(--bg-alt); overflow-y: auto; outline: none; }
+.app[hidden] { display: none; }
+.app-bar { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+.app-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; flex-wrap: wrap; }
+.app-user { display: flex; flex-direction: column; line-height: 1.25; flex: 1 1 200px; }
+.app-user span { color: var(--ink-2); font-size: .9rem; }
+.app-bar-actions { display: flex; align-items: center; gap: 12px; }
+.app-view { padding: 32px 0 56px; }
+.app-view h2 { margin-bottom: 6px; }
+.app-lead { color: var(--ink-2); margin: 0 0 24px; }
+.app-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 860px; }
+.app-career p { color: var(--ink-2); }
+.app-career .btn { margin-top: 16px; }
+.app-last { margin: 12px 0 0 !important; font-weight: 700; color: var(--green) !important; }
+.app-panel { max-width: 720px; margin: 0 auto; }
+.app-steps li { margin-bottom: 10px; }
+.app-task-head { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; margin-bottom: 10px; }
+.app-timer { margin-left: auto; color: var(--ink-2); }
+.app-progress { height: 10px; background: #E8EBF6; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+.app-progress i { display: block; height: 100%; background: var(--primary); border-radius: 999px; transition: width .3s; }
+.app-task { display: grid; grid-template-columns: minmax(220px, 1fr) 1.4fr; gap: 28px; align-items: start; }
+.app-scene { background: #EEF1FF; border-radius: 12px; padding: 16px; text-align: center; }
+.app-scene svg { width: 100%; max-width: 320px; height: auto; }
+.app-comp { font-weight: 700; color: var(--primary); margin: 8px 0 0; }
+.app-text { font-size: 1.2rem; font-weight: 600; margin-top: 0; }
+.app-opts { display: grid; gap: 10px; margin: 16px 0; }
+.app-opt { text-align: left; font: inherit; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+.app-opt:hover { border-color: #AEB7E8; }
+.app-opt.sel { border-color: var(--primary); background: #EEF0FF; font-weight: 600; }
+.app-like { display: flex; gap: 12px; justify-content: center; margin: 20px 0 8px; }
+.app-star { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font: inherit; font-size: 1.3rem; font-weight: 800; cursor: pointer; color: var(--ink); }
+.app-star.sel { background: var(--accent); border-color: var(--accent); }
+.app-like-legend { display: flex; justify-content: space-between; max-width: 340px; margin: 0 auto; color: var(--ink-2); font-size: .9rem; }
+.app-result { display: grid; grid-template-columns: 280px 1fr; gap: 20px; margin: 16px 0 8px; }
+.app-score { text-align: center; }
+.app-donut { width: 180px; height: 180px; }
+.app-score-label { font-weight: 700; margin: 6px 0 10px; }
+.badge.lvl-high { background: var(--green); }
+.badge.lvl-mid { background: #9A5B00; }
+.badge.lvl-low { background: #B3261E; }
+.app .meter { grid-template-columns: 150px 1fr 48px; }
+.app-sd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.app-sd h3 { font-size: 1rem; margin-bottom: 4px; }
+.app-sd ul { margin: 0; padding-left: 1.2em; }
+.app-sd p { color: var(--ink-2); margin: 0; }
+@media (max-width: 760px) {
+  .app-cards, .app-task, .app-result, .app-sd { grid-template-columns: 1fr; }
+  .app-timer { margin-left: 0; }
+}
+/* ---------- Botón Administrador y gestión de carreras (demo) ---------- */
+.nav-admin { font: inherit; font-size: .92rem; background: none; border: 0; color: var(--ink-2); cursor: pointer; padding: 6px 2px; font-weight: 600; }
+.nav-admin:hover { color: var(--primary); text-decoration: underline; }
+.admin-hint { background: #F1ECFC; color: #3F2A78; border-radius: 8px; padding: 8px 12px; }
+.career-band.cu { background: linear-gradient(135deg, #5B3CC4, #8E6CEB); }
+.career-band.mini { width: 64px; height: 64px; margin: 0; font-size: 1.5rem; flex: 0 0 64px; }
+.adm-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; }
+.adm-head .app-lead { max-width: 620px; }
+.adm-head-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.adm-preview { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #F1ECFC; color: #3F2A78; border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; font-weight: 600; }
+.adm-list { display: grid; gap: 14px; }
+.adm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 20px; }
+.adm-info { flex: 1 1 220px; }
+.adm-info h3 { margin: 0 0 2px; font-size: 1.1rem; }
+.adm-info p { margin: 0; color: var(--ink-2); }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.state { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: .85rem; font-weight: 700; }
+.state.pub { background: #E3F4EA; color: #14532D; }
+.state.draft { background: #FFF1D6; color: #6B3E00; }
+.state.base { background: #EEF0FA; color: #2C3A9E; white-space: nowrap; }
+.adm-msg { border-radius: 10px; padding: 10px 14px; font-weight: 600; margin: 0 0 16px; }
+.adm-msg.ok { background: #E3F4EA; color: #14532D; }
+.adm-msg.ko { background: #FDE8E8; color: #7F1D1D; }
+.adm-reset { margin-top: 24px; }
+.linklike { font: inherit; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; }
+.adm-form { max-width: 860px; margin-bottom: 18px; }
+.adm-form h3 { margin: 4px 0 12px; }
+.adm-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.adm-field label { font-weight: 600; font-size: .95rem; }
+.adm-field input, .adm-field textarea { font: inherit; padding: 10px 12px; border: 1px solid #B9C0DA; border-radius: 10px; background: #fff; color: var(--ink); }
+.adm-field input:focus, .adm-field textarea:focus { outline: 3px solid #AEB7E8; border-color: var(--primary); }
+.adm-field [aria-invalid="true"] { border-color: #B3261E; background: #FFF5F5; }
+.adm-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+.adm-opt-row { display: grid; grid-template-columns: 1fr 170px; gap: 0 16px; }
+.adm-form details { margin: 4px 0 14px; }
+.adm-form summary { cursor: pointer; font-weight: 600; color: var(--primary); margin-bottom: 10px; }
+.adm-tasks { padding-left: 1.3em; margin: 0; }
+.adm-tasks > li { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.adm-opts { margin: 6px 0 0; padding-left: 1.1em; color: var(--ink-2); }
+.muted { color: var(--ink-2); }
+.btn-sm { padding: 6px 12px; font-size: .9rem; }
+@media (max-width: 760px) {
+  .adm-grid3, .adm-opt-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Panel del profesor (demo) ---------- */
+.teacher-hint { background: #E8F5F3; color: #0D4F47; border-radius: 8px; padding: 8px 12px; }
+.th-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.th-kpi { padding: 14px 18px; }
+.th-kpi span { display: block; color: var(--ink-2); font-size: .9rem; }
+.th-kpi strong { display: block; font-size: 1.6rem; line-height: 1.25; margin-top: 4px; }
+.th-table-card { padding: 18px 20px; margin-bottom: 16px; }
+.th-filters { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: flex-end; }
+.th-filters .adm-field { min-width: 170px; }
+.th-filters select, .th-filters input { font: inherit; padding: 9px 12px; border: 1px solid #B9C0DA; border-radius: 10px; background: #fff; color: var(--ink); }
+.th-search { flex: 1 1 220px; }
+.th-scroll { overflow-x: auto; }
+.th-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+.th-table th { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.th-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.th-table .muted { font-size: .88rem; }
+.th-note { font-size: .88rem; margin: 12px 0 0; }
+.th-log { padding: 14px 20px; }
+.th-log summary { cursor: pointer; font-weight: 700; }
+.th-log ul { margin: 10px 0 0; padding-left: 1.2em; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .th-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  body.app-open > *:not(#app) { display: none !important; }
+  .app { position: static; overflow: visible; }
+  .app-bar-actions, .ok-actions { display: none !important; }
+}
+
+/* Pie */
+.site-footer { background: var(--ink); color: #C5CAE9; padding: 28px 0; font-size: .9rem; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer-inner p { margin: 0; flex: 1 1 380px; }
+
+dialog { max-width: 640px; border: 0; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(29, 36, 51, .5); }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero-grid, .aff-grid, .demo-grid, .problem-grid { grid-template-columns: 1fr; }
+  .steps, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 1240px) {
+  .menu-toggle { display: block; }
+  .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; padding: 16px 20px 24px; border-bottom: 1px solid var(--line); }
+  .nav.open { display: flex; }
+  .nav-admin { text-align: left; }
+}
+@media (max-width: 560px) {
+  .steps, .grid-4 { grid-template-columns: 1fr; }
+  .section { padding: 56px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="VocaSim, ir al inicio">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJWb2NhU2ltIj4KICA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMiIgZmlsbD0iIzNCNENDQSIvPgogIDxwYXRoIGQ9Ik0xMiAxNCBMMjQgMzYgTDM2IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzYiIGN5PSIxNCIgcj0iNC41IiBmaWxsPSIjRkZCNTQ3Ii8+Cjwvc3ZnPgo=" alt="" width="36" height="36"><span>VocaSim</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu" data-i18n-aria="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Principal">
+        <a href="#como-funciona" data-i18n="nav.how">Cómo funciona</a>
+        <a href="#para-quien" data-i18n="nav.who">Para quién</a>
+        <a href="#afinidad" data-i18n="nav.affinity">Índice de afinidad</a>
+        <a href="#carreras" data-i18n="nav.careers">Carreras</a>
+        <a href="#faq" data-i18n="nav.faq">Preguntas</a>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="nav-admin" data-open="admin" data-i18n="nav.admin">Administrador</button>
+        <button type="button" class="btn btn-ghost" data-open="login" data-i18n="nav.login">Ingresar</button>
+        <a class="btn btn-primary" href="#demo" data-i18n="nav.demo">Solicitar demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Orientación vocacional basada en la práctica</p>
+          <h1 data-i18n="hero.title">Prueba tu futura carrera antes de elegirla</h1>
+          <p class="lead" data-i18n="hero.lead">En VocaSim, los estudiantes de 4.º y 5.º de secundaria viven un día de trabajo en una carrera, resuelven tareas reales en simulaciones 2D y reciben un índice de afinidad que explica en qué les fue bien y en qué tuvieron dificultades.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#demo" data-i18n="hero.cta1">Solicitar una demo para mi colegio</a>
+            <a class="btn btn-ghost btn-lg" href="#como-funciona" data-i18n="hero.cta2">Ver cómo funciona</a>
+          </div>
+          <ul class="hero-points">
+            <li data-i18n="hero.p1">Sin instalar nada: funciona en el navegador</li>
+            <li data-i18n="hero.p2">Una simulación cabe en una sesión de clase</li>
+            <li data-i18n="hero.p3">Disponible en español e inglés</li>
+          </ul>
+        </div>
+        <img class="hero-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgNDIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idCBkIj4KICA8dGl0bGUgaWQ9InQiPlNpbXVsYWNpw7NuIDJEIGRlIFZvY2FTaW08L3RpdGxlPgogIDxkZXNjIGlkPSJkIj5WZW50YW5hIGRlIHVuYSBzaW11bGFjacOzbiBjb24gdW5hIG9maWNpbmEgZW4gMkQsIHVuYSB0YXJlYSBjb24gb3BjaW9uZXMgeSBlbCDDrW5kaWNlIGRlIGFmaW5pZGFkLjwvZGVzYz4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTlFREZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjhGOUZGIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMTAiIHk9IjIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjE4IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNEN0RDRjAiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjEwIiB5PSIyMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MCIgcng9IjE4IiBmaWxsPSIjM0I0Q0NBIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjQ0IiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjM0I0Q0NBIi8+CiAgPGNpcmNsZSBjeD0iMzQiIGN5PSI0MCIgcj0iNiIgZmlsbD0iI0ZGQjU0NyIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iNDAiIHI9IjYiIGZpbGw9IiNGRkZGRkYiIG9wYWNpdHk9Ii43Ii8+PGNpcmNsZSBjeD0iNzQiIGN5PSI0MCIgcj0iNiIgZmlsbD0iI0ZGRkZGRiIgb3BhY2l0eT0iLjQiLz4KICA8dGV4dCB4PSI5NiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiNGRkZGRkYiIGZvbnQtd2VpZ2h0PSI2MDAiPlRhcmVhIDMgZGUgNiDCtyBJbmdlbmllcsOtYSBkZSBTb2Z0d2FyZTwvdGV4dD4KICA8cmVjdCB4PSIyOCIgeT0iNzYiIHdpZHRoPSIyMjAiIGhlaWdodD0iMjI2IiByeD0iMTAiIGZpbGw9InVybCgjc2t5KSIvPgogIDwhLS0gZXNjcml0b3JpbyAyRCAtLT4KICA8cmVjdCB4PSI0MCIgeT0iMjMyIiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjEyIiByeD0iNCIgZmlsbD0iIzhCOTNCOCIvPgogIDxyZWN0IHg9IjcwIiB5PSIxNzAiIHdpZHRoPSI5MiIgaGVpZ2h0PSI2MiIgcng9IjYiIGZpbGw9IiMxRDI0MzMiLz4KICA8cmVjdCB4PSI3NiIgeT0iMTc2IiB3aWR0aD0iODAiIGhlaWdodD0iNDQiIHJ4PSIzIiBmaWxsPSIjNUQ2QkUwIi8+CiAgPHBhdGggZD0iTTg0IDIwNiBsMTQgLTE0IGwxMiAxMCBsMTggLTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkI1NDciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHJlY3QgeD0iMTA4IiB5PSIyMzIiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMCIgZmlsbD0iIzFEMjQzMyIvPgogIDxyZWN0IHg9IjE3NiIgeT0iMTk2IiB3aWR0aD0iNDAiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRkZCNTQ3Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIyMDIiIHdpZHRoPSIyOCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9IjE4MiIgeT0iMjEwIiB3aWR0aD0iMjAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMjAiIHI9IjE4IiBmaWxsPSIjRjJDNkEwIi8+PHJlY3QgeD0iMTgyIiB5PSIxMzgiIHdpZHRoPSIzNiIgaGVpZ2h0PSI0NiIgcng9IjEyIiBmaWxsPSIjM0I0Q0NBIi8+CiAgPHJlY3QgeD0iNDQiIHk9Ijk2IiB3aWR0aD0iNzAiIGhlaWdodD0iNDQiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNEN0RDRjAiLz4KICA8cmVjdCB4PSI1MiIgeT0iMTA2IiB3aWR0aD0iNDAiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNDNUNBRTkiLz48cmVjdCB4PSI1MiIgeT0iMTE2IiB3aWR0aD0iNTQiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNDNUNBRTkiLz48cmVjdCB4PSI1MiIgeT0iMTI2IiB3aWR0aD0iMzAiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNGRkI1NDciLz4KICA8IS0tIHBhbmVsIGRlIHRhcmVhIC0tPgogIDx0ZXh0IHg9IjI2NCIgeT0iOTIiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRDI0MzMiIGZvbnQtd2VpZ2h0PSI3MDAiPlVuIGNsaWVudGUgcmVwb3J0YSB1biBlcnJvcjwvdGV4dD4KICA8dGV4dCB4PSIyNjQiIHk9IjExMCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzRBNTE3MCI+wr9RdcOpIGhhY2VzIHByaW1lcm8/PC90ZXh0PgogIDxyZWN0IHg9IjI2MiIgeT0iMTIyIiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjM0IiByeD0iOCIgZmlsbD0iI0Y2RjhGQyIgc3Ryb2tlPSIjRDdEQ0YwIi8+CiAgPHJlY3QgeD0iMjYyIiB5PSIxNjQiIHdpZHRoPSIxMzIiIGhlaWdodD0iMzQiIHJ4PSI4IiBmaWxsPSIjRTlFREZGIiBzdHJva2U9IiMzQjRDQ0EiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjI2MiIgeT0iMjA2IiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjM0IiByeD0iOCIgZmlsbD0iI0Y2RjhGQyIgc3Ryb2tlPSIjRDdEQ0YwIi8+CiAgPGNpcmNsZSBjeD0iMjc4IiBjeT0iMTM5IiByPSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QjkzQjgiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI3OCIgY3k9IjE4MSIgcj0iNiIgZmlsbD0iIzNCNENDQSIvPjxjaXJjbGUgY3g9IjI3OCIgY3k9IjIyMyIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOEI5M0I4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyOTIiIHk9IjEzNiIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjQzVDQUU5Ii8+PHJlY3QgeD0iMjkyIiB5PSIxNzgiIHdpZHRoPSI5MiIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iIzc5ODZDQiIvPjxyZWN0IHg9IjI5MiIgeT0iMjIwIiB3aWR0aD0iNzYiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNDNUNBRTkiLz4KICA8cmVjdCB4PSIyNjIiIHk9IjI1NiIgd2lkdGg9IjEzMiIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSIjM0I0Q0NBIi8+CiAgPHRleHQgeD0iMzI4IiB5PSIyNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNGRkZGRkYiIGZvbnQtd2VpZ2h0PSI2MDAiPkNvbmZpcm1hcjwvdGV4dD4KICA8IS0tIHRhcmpldGEgYWZpbmlkYWQgLS0+CiAgPHJlY3QgeD0iMzAwIiB5PSIyNTAiIHdpZHRoPSIyNTAiIGhlaWdodD0iMTYwIiByeD0iMTgiIGZpbGw9IiMxRDI0MzMiLz4KICA8dGV4dCB4PSIzMjQiIHk9IjI4NCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCIgZm9udC1zaXplPSIxMyIgZmlsbD0iI0M1Q0FFOSI+w41uZGljZSBkZSBhZmluaWRhZDwvdGV4dD4KICA8Y2lyY2xlIGN4PSIzNzAiIGN5PSIzNDQiIHI9IjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOTQwNkEiIHN0cm9rZS13aWR0aD0iMTAiLz4KICA8Y2lyY2xlIGN4PSIzNzAiIGN5PSIzNDQiIHI9IjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkI1NDciIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1kYXNoYXJyYXk9IjIwNyAyNTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDM3MCAzNDQpIi8+CiAgPHRleHQgeD0iMzcwIiB5PSIzNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiNGRkZGRkYiIGZvbnQtd2VpZ2h0PSI3MDAiPjgyLjU8L3RleHQ+CiAgPHRleHQgeD0iNDMwIiB5PSIzMjAiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNDNUNBRTkiPkRlc2VtcGXDsW88L3RleHQ+CiAgPHJlY3QgeD0iNDMwIiB5PSIzMjYiIHdpZHRoPSIxMDAiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiMzOTQwNkEiLz48cmVjdCB4PSI0MzAiIHk9IjMyNiIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjN0M4Q0ZGIi8+CiAgPHRleHQgeD0iNDMwIiB5PSIzNTIiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNDNUNBRTkiPkludGVyw6lzPC90ZXh0PgogIDxyZWN0IHg9IjQzMCIgeT0iMzU4IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjMzk0MDZBIi8+PHJlY3QgeD0iNDMwIiB5PSIzNTgiIHdpZHRoPSI3NSIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI0ZGQjU0NyIvPgogIDxyZWN0IHg9IjQzMCIgeT0iMzc2IiB3aWR0aD0iNzIiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0iIzJFN0QzMiIvPgogIDx0ZXh0IHg9IjQ2NiIgeT0iMzkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEFyaWFsIiBmb250LXNpemU9IjExIiBmaWxsPSIjRkZGRkZGIiBmb250LXdlaWdodD0iNzAwIj5BTFRBPC90ZXh0Pgo8L3N2Zz4K" alt="Ventana de una simulación 2D de VocaSim con una tarea y el índice de afinidad 82.5" data-i18n-alt="hero.alt" width="560" height="420">
+      </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section class="problem" aria-labelledby="problem-title">
+      <div class="container problem-grid">
+        <div class="stat">
+          <span class="stat-number">60 %</span>
+          <p data-i18n="problem.stat">de los jóvenes egresados universitarios cambiaría de carrera o de institución si pudiera.</p>
+          <p class="source" data-i18n="problem.source">Fuente: investigación de Gustavo Yamada (Universidad del Pacífico), citada por RPP Noticias (2015).</p>
+        </div>
+        <div>
+          <h2 id="problem-title" data-i18n="problem.title">Elegir carrera no debería ser una apuesta</h2>
+          <p data-i18n="problem.text">Hoy la orientación vocacional se basa en folletos, charlas y tests de preguntas. Los estudiantes deciden sin haber probado nunca las tareas reales de una profesión, y los tutores no tienen evidencia práctica para orientarlos. VocaSim cambia eso con experiencias prácticas y resultados medibles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" class="section" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title" class="section-title" data-i18n="how.title">Cómo funciona</h2>
+        <p class="section-lead" data-i18n="how.lead">Cuatro pasos, dentro del horario de tutoría.</p>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <h3 data-i18n="how.s1.t">Explora</h3>
+            <p data-i18n="how.s1.d">El estudiante ingresa con el código de su colegio y revisa el catálogo de carreras.</p>
+          </li>
+          <li class="card step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <h3 data-i18n="how.s2.t">Simula</h3>
+            <p data-i18n="how.s2.d">Vive un día de trabajo en un escenario 2D: elige opciones, hace clic y arrastra elementos para resolver 6 tareas.</p>
+          </li>
+          <li class="card step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <h3 data-i18n="how.s3.t">Entiende</h3>
+            <p data-i18n="how.s3.d">Recibe su índice de afinidad y un reporte con sus fortalezas y dificultades, descargable en PDF.</p>
+          </li>
+          <li class="card step">
+            <span class="step-n" aria-hidden="true">4</span>
+            <h3 data-i18n="how.s4.t">Conversa</h3>
+            <p data-i18n="how.s4.d">Revisa los resultados con su tutor, que lo orienta con datos concretos y no solo con impresiones.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PARA QUIÉN -->
+    <section id="para-quien" class="section alt" aria-labelledby="who-title">
+      <div class="container">
+        <h2 id="who-title" class="section-title" data-i18n="who.title">Para quién es VocaSim</h2>
+        <div class="grid-4">
+          <article class="card who">
+            <div class="who-icon" aria-hidden="true">🎓</div>
+            <h3 data-i18n="who.st.t">Estudiantes</h3>
+            <p data-i18n="who.st.d">Descubren antes de postular si una carrera les gusta y se les da bien, y eligen con menos ansiedad.</p>
+          </article>
+          <article class="card who">
+            <div class="who-icon" aria-hidden="true">🧭</div>
+            <h3 data-i18n="who.tu.t">Tutores y psicólogos</h3>
+            <p data-i18n="who.tu.d">Orientan con evidencia comparable por sección, asignan simulaciones y ahorran tiempo.</p>
+          </article>
+          <article class="card who">
+            <div class="who-icon" aria-hidden="true">🏫</div>
+            <h3 data-i18n="who.sc.t">Colegios</h3>
+            <p data-i18n="who.sc.d">Diferencian su servicio de orientación vocacional con una suscripción anual por estudiante.</p>
+          </article>
+          <article class="card who">
+            <div class="who-icon" aria-hidden="true">🏛️</div>
+            <h3 data-i18n="who.un.t">Universidades</h3>
+            <p data-i18n="who.un.d">Publican sus carreras sin programar y reciben postulantes mejor informados y estadísticas anónimas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFINIDAD -->
+    <section id="afinidad" class="section" aria-labelledby="aff-title">
+      <div class="container aff-grid">
+        <div>
+          <h2 id="aff-title" class="section-title left" data-i18n="aff.title">Un resultado que se puede explicar</h2>
+          <p data-i18n="aff.text">El índice de afinidad (de 0 a 100) combina lo que al estudiante se le da bien y lo que le gusta:</p>
+          <ul class="checks">
+            <li><strong data-i18n="aff.d.t">Desempeño (60 %):</strong> <span data-i18n="aff.d.d">el puntaje de cada tarea, con un ajuste si se excede el tiempo límite.</span></li>
+            <li><strong data-i18n="aff.i.t">Interés (40 %):</strong> <span data-i18n="aff.i.d">cuánto le gustó cada tarea, en una escala de 1 a 5.</span></li>
+            <li><strong data-i18n="aff.l.t">Nivel:</strong> <span data-i18n="aff.l.d">Alta (75 o más), Media (50 a 74.99) o Baja (menos de 50). Cada universidad puede ajustar estos umbrales.</span></li>
+          </ul>
+          <p class="note" data-i18n="aff.note">El resultado es orientativo: no es un diagnóstico psicológico ni reemplaza la orientación de un profesional.</p>
+        </div>
+        <figure class="card aff-card" aria-labelledby="aff-cap">
+          <figcaption id="aff-cap" data-i18n="aff.example">Ejemplo: Lucía, Ingeniería de Software</figcaption>
+          <div class="meter"><span data-i18n="aff.perf">Desempeño</span><div class="bar"><i style="width:87.5%"></i></div><b>87.5</b></div>
+          <div class="meter"><span data-i18n="aff.int">Interés</span><div class="bar"><i class="amber" style="width:75%"></i></div><b>75.0</b></div>
+          <div class="meter total"><span data-i18n="aff.total">Afinidad</span><div class="bar"><i class="green" style="width:82.5%"></i></div><b>82.5</b></div>
+          <p class="formula">0.6 × 87.5 + 0.4 × 75.0 = <strong>82.5</strong> → <span class="badge" data-i18n="aff.high">Alta</span></p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CARRERAS -->
+    <section id="carreras" class="section alt" aria-labelledby="car-title">
+      <div class="container">
+        <h2 id="car-title" class="section-title" data-i18n="car.title">Carreras disponibles</h2>
+        <div class="grid-3">
+          <article class="card career">
+            <div class="career-band sw" aria-hidden="true">&lt;/&gt;</div>
+            <h3 data-i18n="car.sw.t">Ingeniería de Software</h3>
+            <p data-i18n="car.sw.d">Atiende el error de un cliente, prioriza un sprint en un tablero Kanban y revisa código con tu equipo.</p>
+            <p class="tags"><span data-i18n="car.tasks">6 tareas</span><span>20–30 min</span></p>
+          </article>
+          <article class="card career">
+            <div class="career-band md" aria-hidden="true">✚</div>
+            <h3 data-i18n="car.md.t">Medicina Humana</h3>
+            <p data-i18n="car.md.d">Recibe a un paciente, interpreta sus síntomas y decide qué exámenes pedir en una consulta simulada.</p>
+            <p class="tags"><span data-i18n="car.tasks">6 tareas</span><span>20–30 min</span></p>
+          </article>
+          <article class="card career soon">
+            <h3 data-i18n="car.soon.t">Más carreras pronto</h3>
+            <p data-i18n="car.soon.d">Las universidades en convenio publican nuevas simulaciones sin cambiar el sistema.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACIDAD -->
+    <section class="section privacy" aria-labelledby="priv-title">
+      <div class="container priv-grid">
+        <div class="priv-icon" aria-hidden="true">🔒</div>
+        <div>
+          <h2 id="priv-title" data-i18n="priv.title">Cuidamos los datos de los estudiantes</h2>
+          <p data-i18n="priv.text">Tratamos los datos solo para la orientación vocacional y conforme a la Ley N.° 29733. Los estudiantes menores de 14 años necesitan el consentimiento de su apoderado, cada tutor ve únicamente a los estudiantes de su colegio y las universidades solo reciben estadísticas anónimas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title" class="section-title" data-i18n="faq.title">Preguntas frecuentes</h2>
+        <details class="faq">
+          <summary data-i18n="faq.q1">¿Qué se necesita para usar VocaSim?</summary>
+          <p data-i18n="faq.a1">Solo un navegador actualizado (Chrome, Edge o Firefox) y conexión a internet. No hay que instalar nada en los laboratorios del colegio.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q2">¿Cuánto dura una simulación?</summary>
+          <p data-i18n="faq.a2">Entre 20 y 30 minutos. Además, se puede pausar y continuar después sin perder el avance.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q3">¿El resultado decide la carrera del estudiante?</summary>
+          <p data-i18n="faq.a3">No. El índice de afinidad es orientativo y sirve para conversar con el tutor; la decisión siempre es del estudiante.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q4">¿Cómo accede un estudiante?</summary>
+          <p data-i18n="faq.a4">Se registra con el código que entrega su colegio. Si tiene menos de 14 años, su cuenta se activa cuando el colegio registra el consentimiento de su apoderado.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo" class="section demo" aria-labelledby="demo-title">
+      <div class="container demo-grid">
+        <div>
+          <h2 id="demo-title" data-i18n="demo.title">Lleva VocaSim a tu colegio</h2>
+          <p data-i18n="demo.text">Déjanos tus datos y prepararemos una demostración para el equipo de tutoría de tu colegio.</p>
+        </div>
+        <form class="card demo-form" id="demo-form" novalidate>
+          <div id="demo-fields">
+            <label for="f-name" data-i18n="demo.name">Nombre y apellido</label>
+            <input id="f-name" name="nombre" autocomplete="name" required>
+            <label for="f-school" data-i18n="demo.school">Colegio</label>
+            <input id="f-school" name="colegio" autocomplete="organization" required>
+            <label for="f-email" data-i18n="demo.email">Correo electrónico</label>
+            <input id="f-email" name="correo" type="email" autocomplete="email" required>
+            <label for="f-role" data-i18n="demo.role">Cargo</label>
+            <select id="f-role" name="cargo">
+              <option value="director" data-i18n="demo.r1">Director(a) académico(a)</option>
+              <option value="tutor" data-i18n="demo.r2">Tutor(a) o psicólogo(a)</option>
+              <option value="otro" data-i18n="demo.r3">Otro</option>
+            </select>
+            <p class="form-error" id="form-error" role="alert" hidden data-i18n="demo.error">Completa tu nombre, tu colegio y un correo válido.</p>
+            <button class="btn btn-primary btn-lg" type="submit" data-i18n="demo.send">Probar la demo</button>
+            <p class="hint" data-i18n="demo.hint">Al enviar entrarás de inmediato a una demostración interactiva.</p>
+          </div>
+</form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand small"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJWb2NhU2ltIj4KICA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMiIgZmlsbD0iIzNCNENDQSIvPgogIDxwYXRoIGQ9Ik0xMiAxNCBMMjQgMzYgTDM2IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzYiIGN5PSIxNCIgcj0iNC41IiBmaWxsPSIjRkZCNTQ3Ii8+Cjwvc3ZnPgo=" alt="" width="28" height="28"><span>VocaSim</span></div>
+      <p data-i18n="footer.text">VocaSim es un producto de EduSim Tech Solutions, proyecto académico del curso 1ASI0771 Diseño y Patrones de Software (UPC, 2026).</p>
+      <nav aria-label="Legal">
+        <button type="button" class="link" data-open="terms" data-i18n="footer.terms">Términos y condiciones</button>
+      </nav>
+    </div>
+  </footer>
+
+
+  <dialog id="login" aria-labelledby="login-title">
+    <h2 id="login-title" data-i18n="login.title">Ingresar a VocaSim</h2>
+    <p class="hint" data-i18n="login.text">Modo demostración. Estudiantes: escribe cualquier correo y contraseña.</p>
+    <p class="hint teacher-hint" id="login-teacher-hint" data-i18n="login.teacherHint">Profesor del Colegio Max Planck: profesor@maxplanck.edu.pe · contraseña maxplanck.</p>
+    <p class="hint admin-hint" id="login-admin-hint" hidden data-i18n="login.adminHint">Cuenta de administrador de universidad: dylan@vocasim.pe · contraseña dypa.</p>
+    <form id="login-form" class="demo-form" novalidate>
+      <label for="l-email" data-i18n="demo.email">Correo electrónico</label>
+      <input id="l-email" name="correo" autocomplete="username" required>
+      <label for="l-pass" data-i18n="login.pass">Contraseña</label>
+      <input id="l-pass" name="clave" type="password" autocomplete="current-password" required>
+      <p class="form-error" id="login-error" role="alert" hidden data-i18n="login.error">Escribe un correo y una contraseña.</p>
+      <p class="form-error" id="login-admin-error" role="alert" hidden data-i18n="login.adminError">La contraseña no es correcta para esta cuenta.</p>
+      <div class="ok-actions">
+        <button class="btn btn-primary" type="submit" data-i18n="login.cta">Entrar a la demo</button>
+        <button class="btn btn-ghost" type="button" id="login-close" data-i18n="login.close">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="terms" aria-labelledby="terms-title">
+    <h2 id="terms-title" data-i18n="terms.title">Términos y condiciones de uso (versión 1.0)</h2>
+    <ul>
+      <li data-i18n="terms.1">Objeto: VocaSim ofrece simulaciones vocacionales con fines exclusivamente orientativos.</li>
+      <li data-i18n="terms.2">Cuentas: son personales e intransferibles; los estudiantes se registran con el código de su colegio.</li>
+      <li data-i18n="terms.3">Menores de edad: los menores de 14 años requieren el consentimiento de su padre, madre o tutor legal, registrado por el colegio.</li>
+      <li data-i18n="terms.4">Naturaleza del resultado: el índice de afinidad no es un diagnóstico psicológico ni garantiza el éxito académico o profesional.</li>
+      <li data-i18n="terms.5">Privacidad: los datos se tratan solo para la orientación vocacional, conforme a la Ley N.° 29733; el titular puede ejercer sus derechos ARCO desde la plataforma.</li>
+      <li data-i18n="terms.6">Ley aplicable: estos términos se rigen por las leyes de la República del Perú.</li>
+    </ul>
+    <form method="dialog"><button class="btn btn-primary" data-i18n="terms.close">Cerrar</button></form>
+  </dialog>
+
+
+  <div id="app" class="app" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="app-who">
+    <header class="app-bar">
+      <div class="container app-bar-inner">
+        <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJWb2NhU2ltIj4KICA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMiIgZmlsbD0iIzNCNENDQSIvPgogIDxwYXRoIGQ9Ik0xMiAxNCBMMjQgMzYgTDM2IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzYiIGN5PSIxNCIgcj0iNC41IiBmaWxsPSIjRkZCNTQ3Ii8+Cjwvc3ZnPgo=" alt="" width="32" height="32"><span>VocaSim</span></div>
+        <div class="app-user"><strong id="app-who"></strong><span id="app-sub"></span></div>
+        <div class="app-bar-actions">
+          <div class="lang" role="group" aria-label="Idioma / Language">
+            <button type="button" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="app-exit">Salir de la demo</button>
+        </div>
+      </div>
+    </header>
+    <main id="app-view" class="container app-view"></main>
+  </div>
+
+  <script>
+/* Recursos de internacionalización (i18n) de la landing page: es_419 y en_US. */
+window.VOCASIM_I18N = {
+  "es": {
+    "skip": "Saltar al contenido",
+    "menu": "Abrir menú",
+    "nav.how": "Cómo funciona",
+    "nav.who": "Para quién",
+    "nav.affinity": "Índice de afinidad",
+    "nav.careers": "Carreras",
+    "nav.faq": "Preguntas",
+    "nav.login": "Ingresar",
+    "nav.admin": "Administrador",
+    "nav.demo": "Solicitar demo",
+    "hero.eyebrow": "Orientación vocacional basada en la práctica",
+    "hero.title": "Prueba tu futura carrera antes de elegirla",
+    "hero.lead": "En VocaSim, los estudiantes de 4.º y 5.º de secundaria viven un día de trabajo en una carrera, resuelven tareas reales en simulaciones 2D y reciben un índice de afinidad que explica en qué les fue bien y en qué tuvieron dificultades.",
+    "hero.cta1": "Solicitar una demo para mi colegio",
+    "hero.cta2": "Ver cómo funciona",
+    "hero.p1": "Sin instalar nada: funciona en el navegador",
+    "hero.p2": "Una simulación cabe en una sesión de clase",
+    "hero.p3": "Disponible en español e inglés",
+    "hero.alt": "Ventana de una simulación 2D de VocaSim con una tarea y el índice de afinidad 82.5",
+    "problem.stat": "de los jóvenes egresados universitarios cambiaría de carrera o de institución si pudiera.",
+    "problem.source": "Fuente: investigación de Gustavo Yamada (Universidad del Pacífico), citada por RPP Noticias (2015).",
+    "problem.title": "Elegir carrera no debería ser una apuesta",
+    "problem.text": "Hoy la orientación vocacional se basa en folletos, charlas y tests de preguntas. Los estudiantes deciden sin haber probado nunca las tareas reales de una profesión, y los tutores no tienen evidencia práctica para orientarlos. VocaSim cambia eso con experiencias prácticas y resultados medibles.",
+    "how.title": "Cómo funciona",
+    "how.lead": "Cuatro pasos, dentro del horario de tutoría.",
+    "how.s1.t": "Explora",
+    "how.s1.d": "El estudiante ingresa con el código de su colegio y revisa el catálogo de carreras.",
+    "how.s2.t": "Simula",
+    "how.s2.d": "Vive un día de trabajo en un escenario 2D: elige opciones, hace clic y arrastra elementos para resolver 6 tareas.",
+    "how.s3.t": "Entiende",
+    "how.s3.d": "Recibe su índice de afinidad y un reporte con sus fortalezas y dificultades, descargable en PDF.",
+    "how.s4.t": "Conversa",
+    "how.s4.d": "Revisa los resultados con su tutor, que lo orienta con datos concretos y no solo con impresiones.",
+    "who.title": "Para quién es VocaSim",
+    "who.st.t": "Estudiantes",
+    "who.st.d": "Descubren antes de postular si una carrera les gusta y se les da bien, y eligen con menos ansiedad.",
+    "who.tu.t": "Tutores y psicólogos",
+    "who.tu.d": "Orientan con evidencia comparable por sección, asignan simulaciones y ahorran tiempo.",
+    "who.sc.t": "Colegios",
+    "who.sc.d": "Diferencian su servicio de orientación vocacional con una suscripción anual por estudiante.",
+    "who.un.t": "Universidades",
+    "who.un.d": "Publican sus carreras sin programar y reciben postulantes mejor informados y estadísticas anónimas.",
+    "aff.title": "Un resultado que se puede explicar",
+    "aff.text": "El índice de afinidad (de 0 a 100) combina lo que al estudiante se le da bien y lo que le gusta:",
+    "aff.d.t": "Desempeño (60 %):",
+    "aff.d.d": "el puntaje de cada tarea, con un ajuste si se excede el tiempo límite.",
+    "aff.i.t": "Interés (40 %):",
+    "aff.i.d": "cuánto le gustaron las tareas, en una escala de 1 a 5.",
+    "aff.l.t": "Nivel:",
+    "aff.l.d": "Alta (75 o más), Media (50 a 74.99) o Baja (menos de 50). Cada universidad puede ajustar estos umbrales.",
+    "aff.note": "El resultado es orientativo: no es un diagnóstico psicológico ni reemplaza la orientación de un profesional.",
+    "aff.example": "Ejemplo: Lucía, Ingeniería de Software",
+    "aff.perf": "Desempeño",
+    "aff.int": "Interés",
+    "aff.total": "Afinidad",
+    "aff.high": "Alta",
+    "car.title": "Carreras disponibles",
+    "car.sw.t": "Ingeniería de Software",
+    "car.sw.d": "Atiende el error de un cliente, prioriza un sprint en un tablero Kanban y revisa código con tu equipo.",
+    "car.tasks": "6 tareas",
+    "car.md.t": "Medicina Humana",
+    "car.md.d": "Recibe a un paciente, interpreta sus síntomas y decide qué exámenes pedir en una consulta simulada.",
+    "car.soon.t": "Más carreras pronto",
+    "car.soon.d": "Las universidades en convenio publican nuevas simulaciones sin cambiar el sistema.",
+    "priv.title": "Cuidamos los datos de los estudiantes",
+    "priv.text": "Tratamos los datos solo para la orientación vocacional y conforme a la Ley N.° 29733. Los estudiantes menores de 14 años necesitan el consentimiento de su apoderado, cada tutor ve únicamente a los estudiantes de su colegio y las universidades solo reciben estadísticas anónimas.",
+    "faq.title": "Preguntas frecuentes",
+    "faq.q1": "¿Qué se necesita para usar VocaSim?",
+    "faq.a1": "Solo un navegador actualizado (Chrome, Edge o Firefox) y conexión a internet. No hay que instalar nada en los laboratorios del colegio.",
+    "faq.q2": "¿Cuánto dura una simulación?",
+    "faq.a2": "Entre 20 y 30 minutos. Además, se puede pausar y continuar después sin perder el avance.",
+    "faq.q3": "¿El resultado decide la carrera del estudiante?",
+    "faq.a3": "No. El índice de afinidad es orientativo y sirve para conversar con el tutor; la decisión siempre es del estudiante.",
+    "faq.q4": "¿Cómo accede un estudiante?",
+    "faq.a4": "Se registra con el código que entrega su colegio. Si tiene menos de 14 años, su cuenta se activa cuando el colegio registra el consentimiento de su apoderado.",
+    "demo.title": "Lleva VocaSim a tu colegio",
+    "demo.text": "Déjanos tus datos y prepararemos una demostración para el equipo de tutoría de tu colegio.",
+    "demo.name": "Nombre y apellido",
+    "demo.school": "Colegio",
+    "demo.email": "Correo electrónico",
+    "demo.role": "Cargo",
+    "demo.r1": "Director(a) académico(a)",
+    "demo.r2": "Tutor(a) o psicólogo(a)",
+    "demo.r3": "Otro",
+    "demo.error": "Escribe tu nombre, tu colegio y un correo.",
+    "demo.send": "Probar la demo",
+    "demo.hint": "Al enviar entrarás de inmediato a una demostración interactiva.",
+    "login.title": "Ingresar a VocaSim",
+    "login.pass": "Contraseña",
+    "login.error": "Escribe un correo y una contraseña.",
+    "login.text": "Modo demostración. Estudiantes: escribe cualquier correo y contraseña.",
+    "login.cta": "Entrar a la demo",
+    "login.close": "Cerrar",
+    "login.adminHint": "Cuenta de administrador de universidad: dylan@vocasim.pe · contraseña dypa.",
+    "login.adminError": "La contraseña no es correcta para esta cuenta.",
+    "login.teacherHint": "Profesor del Colegio Max Planck: profesor@maxplanck.edu.pe · contraseña maxplanck.",
+    "footer.text": "VocaSim es un producto de EduSim Tech Solutions, proyecto académico del curso 1ASI0771 Diseño y Patrones de Software (UPC, 2026).",
+    "footer.terms": "Términos y condiciones",
+    "terms.title": "Términos y condiciones de uso (versión 1.0)",
+    "terms.1": "Objeto: VocaSim ofrece simulaciones vocacionales con fines exclusivamente orientativos.",
+    "terms.2": "Cuentas: son personales e intransferibles; los estudiantes se registran con el código de su colegio.",
+    "terms.3": "Menores de edad: los menores de 14 años requieren el consentimiento de su padre, madre o tutor legal, registrado por el colegio.",
+    "terms.4": "Naturaleza del resultado: el índice de afinidad no es un diagnóstico psicológico ni garantiza el éxito académico o profesional.",
+    "terms.5": "Privacidad: los datos se tratan solo para la orientación vocacional, conforme a la Ley N.° 29733; el titular puede ejercer sus derechos ARCO desde la plataforma.",
+    "terms.6": "Ley aplicable: estos términos se rigen por las leyes de la República del Perú.",
+    "terms.close": "Cerrar",
+    "mail.subject": "Solicitud de demo de VocaSim",
+    "mail.body": "Nombre: {nombre}\nColegio: {colegio}\nCorreo: {correo}\nCargo: {cargo}",
+    "title": "VocaSim – Prueba tu futura carrera antes de elegirla"
+  },
+  "en": {
+    "skip": "Skip to content",
+    "menu": "Open menu",
+    "nav.how": "How it works",
+    "nav.who": "Who it's for",
+    "nav.affinity": "Affinity index",
+    "nav.careers": "Careers",
+    "nav.faq": "FAQ",
+    "nav.login": "Log in",
+    "nav.admin": "Administrator",
+    "nav.demo": "Request a demo",
+    "hero.eyebrow": "Career guidance based on practice",
+    "hero.title": "Try your future career before you choose it",
+    "hero.lead": "With VocaSim, students in their last two years of secondary school live a workday in a career, solve real tasks in 2D simulations and get an affinity index that explains what went well and where they struggled.",
+    "hero.cta1": "Request a demo for my school",
+    "hero.cta2": "See how it works",
+    "hero.p1": "Nothing to install: it runs in the browser",
+    "hero.p2": "A simulation fits in one class session",
+    "hero.p3": "Available in Spanish and English",
+    "hero.alt": "A VocaSim 2D simulation window with a task and an affinity index of 82.5",
+    "problem.stat": "of young university graduates would change their major or institution if they could.",
+    "problem.source": "Source: research by Gustavo Yamada (Universidad del Pacífico), reported by RPP Noticias (2015).",
+    "problem.title": "Choosing a career shouldn't be a gamble",
+    "problem.text": "Today, career guidance relies on brochures, talks and questionnaire tests. Students decide without ever trying the real tasks of a profession, and counselors lack practical evidence to guide them. VocaSim changes that with hands-on experiences and measurable results.",
+    "how.title": "How it works",
+    "how.lead": "Four steps, within counseling time.",
+    "how.s1.t": "Explore",
+    "how.s1.d": "Students sign up with their school code and browse the career catalog.",
+    "how.s2.t": "Simulate",
+    "how.s2.d": "They live a workday in a 2D scenario: choose options, click and drag elements to solve 6 tasks.",
+    "how.s3.t": "Understand",
+    "how.s3.d": "They get their affinity index and a report with strengths and difficulties, downloadable as a PDF.",
+    "how.s4.t": "Talk it over",
+    "how.s4.d": "They review the results with their counselor, who guides them with concrete data rather than impressions.",
+    "who.title": "Who VocaSim is for",
+    "who.st.t": "Students",
+    "who.st.d": "Find out before applying whether they like a career and are good at it, and choose with less anxiety.",
+    "who.tu.t": "Counselors and psychologists",
+    "who.tu.d": "Guide students with comparable evidence by class, assign simulations and save time.",
+    "who.sc.t": "Schools",
+    "who.sc.d": "Stand out with their career guidance service through a yearly subscription per student.",
+    "who.un.t": "Universities",
+    "who.un.d": "Publish their careers without coding and get better-informed applicants and anonymous statistics.",
+    "aff.title": "A result you can explain",
+    "aff.text": "The affinity index (0 to 100) combines what students are good at and what they enjoy:",
+    "aff.d.t": "Performance (60%):",
+    "aff.d.d": "the score of each task, adjusted when the time limit is exceeded.",
+    "aff.i.t": "Interest (40%):",
+    "aff.i.d": "how much they enjoyed the tasks, on a 1 to 5 scale.",
+    "aff.l.t": "Level:",
+    "aff.l.d": "High (75 or more), Medium (50 to 74.99) or Low (below 50). Each university can adjust these thresholds.",
+    "aff.note": "The result is for guidance only: it is not a psychological diagnosis and does not replace advice from a professional.",
+    "aff.example": "Example: Lucía, Software Engineering",
+    "aff.perf": "Performance",
+    "aff.int": "Interest",
+    "aff.total": "Affinity",
+    "aff.high": "High",
+    "car.title": "Available careers",
+    "car.sw.t": "Software Engineering",
+    "car.sw.d": "Handle a customer's bug report, prioritize a sprint on a Kanban board and review code with your team.",
+    "car.md.t": "Medicine",
+    "car.md.d": "Receive a patient, interpret their symptoms and decide which tests to order in a simulated consultation.",
+    "car.tasks": "6 tasks",
+    "car.soon.t": "More careers coming soon",
+    "car.soon.d": "Partner universities publish new simulations without changing the system.",
+    "priv.title": "We protect students' data",
+    "priv.text": "We use data only for career guidance and in compliance with Peruvian Law No. 29733. Students under 14 need consent from a parent or guardian, each counselor sees only students from their own school, and universities receive anonymous statistics only.",
+    "faq.title": "Frequently asked questions",
+    "faq.q1": "What do I need to use VocaSim?",
+    "faq.a1": "Just an up-to-date browser (Chrome, Edge or Firefox) and an internet connection. Nothing has to be installed in the school's computer labs.",
+    "faq.q2": "How long does a simulation take?",
+    "faq.a2": "Between 20 and 30 minutes. It can also be paused and resumed later without losing progress.",
+    "faq.q3": "Does the result decide the student's career?",
+    "faq.a3": "No. The affinity index is for guidance and supports the conversation with the counselor; the decision is always the student's.",
+    "faq.q4": "How does a student get access?",
+    "faq.a4": "They sign up with the code provided by their school. If they are under 14, their account is activated once the school records their guardian's consent.",
+    "demo.title": "Bring VocaSim to your school",
+    "demo.text": "Leave us your details and we'll prepare a demo for your school's counseling team.",
+    "demo.name": "Full name",
+    "demo.school": "School",
+    "demo.email": "Email",
+    "demo.role": "Role",
+    "demo.r1": "Academic director",
+    "demo.r2": "Counselor or psychologist",
+    "demo.r3": "Other",
+    "demo.error": "Please enter your name, your school and an email.",
+    "demo.send": "Try the demo",
+    "demo.hint": "When you submit, you will go straight into an interactive demo.",
+    "login.title": "Log in to VocaSim",
+    "login.pass": "Password",
+    "login.error": "Please enter an email and a password.",
+    "login.text": "Demo mode. Students: type any email and password.",
+    "login.cta": "Enter the demo",
+    "login.close": "Close",
+    "login.adminHint": "University administrator account: dylan@vocasim.pe · password dypa.",
+    "login.adminError": "The password is incorrect for this account.",
+    "login.teacherHint": "Max Planck School teacher: profesor@maxplanck.edu.pe · password maxplanck.",
+    "footer.text": "VocaSim is a product of EduSim Tech Solutions, an academic project of the course 1ASI0771 Software Design and Patterns (UPC, 2026).",
+    "footer.terms": "Terms and conditions",
+    "terms.title": "Terms and conditions of use (version 1.0)",
+    "terms.1": "Purpose: VocaSim offers career simulations for guidance purposes only.",
+    "terms.2": "Accounts: accounts are personal and non-transferable; students sign up with their school code.",
+    "terms.3": "Minors: students under 14 require consent from their parent or legal guardian, recorded by the school.",
+    "terms.4": "Nature of the result: the affinity index is not a psychological diagnosis and does not guarantee academic or professional success.",
+    "terms.5": "Privacy: data is processed only for career guidance under Law No. 29733; data subjects can exercise their access, rectification, cancellation and objection rights from the platform.",
+    "terms.6": "Governing law: these terms are governed by the laws of the Republic of Peru.",
+    "terms.close": "Close",
+    "mail.subject": "VocaSim demo request",
+    "mail.body": "Name: {nombre}\nSchool: {colegio}\nEmail: {correo}\nRole: {cargo}",
+    "title": "VocaSim – Try your future career before you choose it"
+  }
+};
+
+</script>
+  <script>
+/* VocaSim – Landing Page: idioma, menú móvil, formulario de demo y términos. */
+(function () {
+  'use strict';
+  var I18N = window.VOCASIM_I18N;
+  var STORAGE_KEY = 'vocasim.lang';
+  var LANG_TAG = { es: 'es-419', en: 'en-US' };
+
+  function savedLang() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+  function saveLang(lang) {
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* almacenamiento no disponible */ }
+  }
+  function initialLang() {
+    var stored = savedLang();
+    if (stored && I18N[stored]) return stored;
+    return 'es'; // idioma por defecto: español latinoamericano (es_419)
+  }
+
+  function applyLang(lang) {
+    var dict = I18N[lang] || I18N.es;
+    document.documentElement.lang = LANG_TAG[lang];
+    document.title = dict.title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+    document.querySelectorAll('[data-lang]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === lang));
+    });
+    saveLang(lang);
+    currentLang = lang;
+    document.dispatchEvent(new CustomEvent('vocasim:lang', { detail: lang }));
+  }
+
+  var currentLang = initialLang();
+  window.VocaSimLang = function () { return currentLang; };
+  applyLang(currentLang);
+
+  document.querySelectorAll('[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang')); });
+  });
+
+  // Menú móvil
+  var toggle = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('menu');
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Formulario de demo: con cualquier nombre, colegio y correo se entra a la demostración interactiva
+  var form = document.getElementById('demo-form');
+  var error = document.getElementById('form-error');
+  var REQ_KEY = 'vocasim.solicitudes';
+
+  function saveRequest(req) {
+    try {
+      var list = JSON.parse(localStorage.getItem(REQ_KEY) || '[]');
+      list.push(req);
+      localStorage.setItem(REQ_KEY, JSON.stringify(list));
+    } catch (e) { /* almacenamiento no disponible: la demo funciona igual */ }
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = {
+      nombre: form.nombre.value.trim(),
+      colegio: form.colegio.value.trim(),
+      correo: form.correo.value.trim(),
+      cargo: form.cargo.options[form.cargo.selectedIndex].text,
+      fecha: new Date().toISOString()
+    };
+    var valid = data.nombre && data.colegio && data.correo;
+    error.hidden = !!valid;
+    [form.nombre, form.colegio, form.correo].forEach(function (input) {
+      input.setAttribute('aria-invalid', String(!input.value.trim()));
+    });
+    if (!valid) return;
+    saveRequest(data);
+    window.VocaSimDemo.open({ nombre: data.nombre, colegio: data.colegio, correo: data.correo, rol: 'estudiante' });
+  });
+
+  // Ingresar: modo demostración. Cualquier correo y contraseña entra como estudiante;
+  // solo la cuenta del administrador (rol tomado de la cuenta, sin selector de rol, HU02) abre la gestión de carreras.
+  var ADMIN = { correo: 'dylan@vocasim.pe', clave: 'dypa' };
+  // Único profesor de la demo: ve los resultados de los estudiantes del Colegio Max Planck.
+  var PROFESOR = { correo: 'profesor@maxplanck.edu.pe', clave: 'maxplanck', colegio: 'Colegio Max Planck' };
+  var login = document.getElementById('login');
+  var loginForm = document.getElementById('login-form');
+  function closeLogin() { if (typeof login.close === 'function') login.close(); else login.removeAttribute('open'); }
+  var adminHint = document.getElementById('login-admin-hint');
+  var adminError = document.getElementById('login-admin-error');
+  function openLogin(asAdmin) {
+    adminHint.hidden = !asAdmin;
+    document.getElementById('login-teacher-hint').hidden = !!asAdmin;
+    adminError.hidden = true;
+    document.getElementById('login-error').hidden = true;
+    if (asAdmin) loginForm.correo.value = ADMIN.correo;
+    if (typeof login.showModal === 'function') login.showModal(); else login.setAttribute('open', '');
+  }
+  document.querySelectorAll('[data-open="login"]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openLogin(false); });
+  });
+  // Botón «Administrador»: abre el mismo ingreso con la cuenta de administrador de la demo.
+  document.querySelectorAll('[data-open="admin"]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openLogin(true); });
+  });
+  document.getElementById('login-close').addEventListener('click', closeLogin);
+  loginForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var correo = loginForm.correo.value.trim(), clave = loginForm.clave.value;
+    var valid = correo && clave;
+    document.getElementById('login-error').hidden = !!valid;
+    adminError.hidden = true;
+    if (!valid) return;
+    if (correo.toLowerCase() === PROFESOR.correo) {
+      if (clave !== PROFESOR.clave) { adminError.hidden = false; loginForm.clave.value = ''; return; }
+      closeLogin();
+      loginForm.reset();
+      window.VocaSimDemo.open({ nombre: currentLang === 'en' ? 'Teacher' : 'Profesor', colegio: PROFESOR.colegio, correo: PROFESOR.correo, rol: 'profesor' });
+      return;
+    }
+    if (correo.toLowerCase() === ADMIN.correo) {
+      if (clave !== ADMIN.clave) { adminError.hidden = false; loginForm.clave.value = ''; return; }
+      closeLogin();
+      loginForm.reset();
+      window.VocaSimDemo.open({ nombre: currentLang === 'en' ? 'Administrator' : 'Administrador', colegio: 'Universidad demo', rol: 'admin' });
+      return;
+    }
+    // «carla.mendoza@...» → «Carla Mendoza»
+    var nombre = correo.split('@')[0].split(/[._-]+/).filter(Boolean).map(function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ') || correo;
+    closeLogin();
+    loginForm.reset();
+    // Los estudiantes que ingresan con «Ingresar» pertenecen al Colegio Max Planck.
+    window.VocaSimDemo.open({ nombre: nombre, colegio: PROFESOR.colegio, correo: correo, rol: 'estudiante' });
+  });
+
+  // Términos y condiciones
+  var terms = document.getElementById('terms');
+  document.querySelectorAll('[data-open="terms"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (typeof terms.showModal === 'function') terms.showModal(); else terms.setAttribute('open', '');
+    });
+  });
+})();
+
+</script>
+  <script>
+/* VocaSim – Regla del índice de afinidad (sección 4.3.1 del informe, RF-16 a RF-25).
+   La usan la demostración (js/demo.js) y las pruebas (pruebas/pruebas.html), así ambas
+   ejecutan exactamente el mismo código.
+
+   p  = puntaje de la tarea / 10 (0 a 1)
+   f  = 1 si tiempo <= límite; si no, máx(0.5; 1 − 0.5 × (tiempo − límite) / límite)
+   D  = 100 × Σ(w × p × f) / Σw
+   I  = 100 × (v − 1) / 4, con v = promedio de las valoraciones (1 a 5)
+   A  = α × D + (1 − α) × I   (α = 0.6 por defecto)
+   Nivel: Alta si A >= umbralAlto (75); Media si A >= umbralMedio (50); si no, Baja.
+   Por competencia: fortaleza si >= 80 %; dificultad si < 50 %. */
+(function (root) {
+  'use strict';
+
+  var PERFIL_POR_DEFECTO = { alfa: 0.6, umbralAlto: 75, umbralMedio: 50, fortaleza: 80, dificultad: 50 };
+  var F_MIN = 0.5;
+
+  function perfil(p) {
+    var r = {}, k;
+    for (k in PERFIL_POR_DEFECTO) r[k] = PERFIL_POR_DEFECTO[k];
+    if (p) for (k in p) if (p[k] !== undefined) r[k] = p[k];
+    return r;
+  }
+
+  function redondear(x, dec) {
+    var m = Math.pow(10, dec === undefined ? 1 : dec);
+    return Math.round((x + 1e-9) * m) / m;
+  }
+
+  /* ---------- Calificadores por tipo de tarea (RF-16, RF-17, HU11). Devuelven 0 a 10. ---------- */
+  function calificar(tarea, respuesta) {
+    switch (tarea.tipo) {
+      case 'opcion': {
+        var op = (tarea.opciones || []).filter(function (o) { return o.id === respuesta; })[0];
+        if (!op) throw new Error('Opción inexistente: ' + respuesta);
+        return op.puntaje;
+      }
+      case 'arrastre': {
+        // Proporcional a los elementos ubicados en su lugar correcto.
+        var total = Object.keys(tarea.solucion).length, ok = 0;
+        Object.keys(tarea.solucion).forEach(function (el) { if (respuesta[el] === tarea.solucion[el]) ok++; });
+        return 10 * ok / total;
+      }
+      case 'clic': {
+        // Cada acierto suma y cada clic incorrecto resta lo mismo; el mínimo es 0.
+        var correctos = tarea.correctos, aciertos = 0, errores = 0;
+        respuesta.forEach(function (x) { if (correctos.indexOf(x) >= 0) aciertos++; else errores++; });
+        return Math.max(0, 10 * (aciertos - errores) / correctos.length);
+      }
+      default:
+        throw new Error('Tipo de tarea no soportado: ' + tarea.tipo);
+    }
+  }
+
+  /* ---------- Factor de tiempo (RF-21) ---------- */
+  function factorTiempo(segundos, limite) {
+    if (segundos <= limite) return 1;
+    return Math.max(F_MIN, 1 - 0.5 * (segundos - limite) / limite);
+  }
+
+  /* ---------- Desempeño D (RF-21). decisiones: [{ puntaje: 0-10, segundos, limite, peso }] ---------- */
+  function desempeno(decisiones) {
+    if (!decisiones || !decisiones.length) throw new Error('No hay decisiones para calcular el desempeño');
+    var num = 0, den = 0;
+    decisiones.forEach(function (d) {
+      var w = d.peso === undefined ? 1 : d.peso;
+      num += w * (d.puntaje / 10) * factorTiempo(d.segundos || 0, d.limite || Infinity);
+      den += w;
+    });
+    return 100 * num / den;
+  }
+
+  /* ---------- Interés I (RF-19, RF-22) ---------- */
+  function validarValoracion(v) {
+    if (typeof v !== 'number' || v % 1 !== 0 || v < 1 || v > 5) throw new Error('La valoración debe ser un entero de 1 a 5');
+    return v;
+  }
+  function interes(valoraciones) {
+    if (!valoraciones || !valoraciones.length) throw new Error('No hay valoraciones');
+    var suma = valoraciones.reduce(function (s, v) { return s + validarValoracion(v); }, 0);
+    return 100 * (suma / valoraciones.length - 1) / 4;
+  }
+
+  /* ---------- Afinidad A y nivel (RF-23, RNF-14) ---------- */
+  function nivel(a, p) {
+    p = perfil(p);
+    if (a >= p.umbralAlto) return 'alta';
+    if (a >= p.umbralMedio) return 'media';
+    return 'baja';
+  }
+  function afinidad(d, i, p) {
+    p = perfil(p);
+    var a = p.alfa * d + (1 - p.alfa) * i;
+    return { valor: a, nivel: nivel(a, p) };
+  }
+
+  /* ---------- Fortalezas y dificultades por competencia (RF-25) ---------- */
+  function clasificar(porcentaje, p) {
+    p = perfil(p);
+    if (porcentaje >= p.fortaleza) return 'fortaleza';
+    if (porcentaje < p.dificultad) return 'dificultad';
+    return 'neutra';
+  }
+  function competencias(decisiones, p) {
+    var grupos = {}, orden = [];
+    decisiones.forEach(function (d) {
+      var c = d.competencia;
+      if (!grupos[c]) { grupos[c] = []; orden.push(c); }
+      grupos[c].push(d);
+    });
+    var fortalezas = [], dificultades = [], detalle = [];
+    orden.forEach(function (c) {
+      var pct = desempeno(grupos[c]);
+      var tipo = clasificar(pct, p);
+      detalle.push({ competencia: c, porcentaje: pct, tipo: tipo });
+      if (tipo === 'fortaleza') fortalezas.push(c);
+      if (tipo === 'dificultad') dificultades.push(c);
+    });
+    return { fortalezas: fortalezas, dificultades: dificultades, detalle: detalle };
+  }
+
+  /* ---------- Cálculo completo de una simulación ---------- */
+  function calcular(decisiones, p) {
+    p = perfil(p);
+    var d = desempeno(decisiones);
+    var i = interes(decisiones.map(function (x) { return x.valoracion; }));
+    var a = afinidad(d, i, p);
+    var c = competencias(decisiones, p);
+    return {
+      d: d, i: i, a: a.valor, nivel: a.nivel, alfa: p.alfa,
+      fortalezas: c.fortalezas, dificultades: c.dificultades, detalle: c.detalle
+    };
+  }
+
+  var api = {
+    PERFIL_POR_DEFECTO: PERFIL_POR_DEFECTO,
+    calificar: calificar,
+    factorTiempo: factorTiempo,
+    desempeno: desempeno,
+    validarValoracion: validarValoracion,
+    interes: interes,
+    nivel: nivel,
+    afinidad: afinidad,
+    clasificar: clasificar,
+    competencias: competencias,
+    calcular: calcular,
+    redondear: redondear
+  };
+
+  root.VocaSimAfinidad = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* VocaSim – Catálogo de carreras de la demostración (HU22, HU23, RF-34 a RF-36).
+   Solo el administrador de universidad puede registrar o editar carreras, agregar tareas y
+   publicar o despublicar; el estudiante solo ve las carreras publicadas y las simula.
+   Las carreras nuevas se registran como datos, sin programar. En la demo se guardan en el
+   navegador (localStorage); en las pruebas se usa un almacenamiento en memoria. */
+(function (root) {
+  'use strict';
+
+  var MIN_TAREAS = 3;          // RF-35: una carrera se publica solo con al menos 3 tareas completas
+  var CLAVE = 'vocasim.catalogo.v1';
+
+  function copia(x) { return JSON.parse(JSON.stringify(x)); }
+  function texto(v) { return typeof v === 'string' && v.trim().length > 0; }
+
+  /* ---------- Almacenamiento ---------- */
+  function almacenNavegador() {
+    return {
+      leer: function () { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return null; } },
+      guardar: function (v) { try { localStorage.setItem(CLAVE, JSON.stringify(v)); } catch (e) { /* sin almacenamiento: queda en memoria */ } },
+      borrar: function () { try { localStorage.removeItem(CLAVE); } catch (e) { /* nada */ } }
+    };
+  }
+  function almacenMemoria() {
+    var dato = null;
+    return { leer: function () { return dato ? copia(dato) : null; }, guardar: function (v) { dato = copia(v); }, borrar: function () { dato = null; } };
+  }
+
+  /* ---------- Reglas ---------- */
+  function exigirAdmin(usuario, accion) {
+    if (!usuario || usuario.rol !== 'admin') throw new Error('Acceso denegado: solo el administrador puede ' + accion + '.');
+  }
+
+  // Devuelve la lista de errores de una tarea (vacía si está completa).
+  function validarTarea(t) {
+    var e = [];
+    if (!t || !t.comp || !texto(t.comp.es)) e.push('competencia');
+    if (!t || !t.text || !texto(t.text.es)) e.push('situacion');
+    var opts = (t && t.opts) || [];
+    if (opts.length < 2) e.push('opciones');
+    opts.forEach(function (o, i) {
+      if (!o || !o[0] || !texto(o[0].es)) e.push('opcion' + (i + 1));
+      var p = o && o[1];
+      if (typeof p !== 'number' || p % 1 !== 0 || p < 0 || p > 10) e.push('puntaje' + (i + 1));
+    });
+    if (t && t.limite !== undefined && (typeof t.limite !== 'number' || t.limite < 30 || t.limite > 600)) e.push('limite');
+    return e;
+  }
+
+  function validarCarrera(c) {
+    var e = [];
+    if (!c || !c.name || !texto(c.name.es)) e.push('nombre');
+    if (!c || !c.desc || !texto(c.desc.es)) e.push('descripcion');
+    var p = (c && c.perfil) || {};
+    if (typeof p.alfa !== 'number' || p.alfa < 0 || p.alfa > 1) e.push('alfa');
+    if (typeof p.umbralAlto !== 'number' || typeof p.umbralMedio !== 'number' ||
+        p.umbralMedio < 0 || p.umbralAlto > 100 || p.umbralMedio >= p.umbralAlto) e.push('umbrales');
+    return e;
+  }
+
+  // RF-35: errores que impiden publicar.
+  function validarPublicacion(c) {
+    var e = validarCarrera(c);
+    var tareas = (c && c.tasks) || [];
+    if (tareas.length < MIN_TAREAS) e.push('minimoTareas');
+    if (tareas.some(function (t) { return validarTarea(t).length > 0; })) e.push('tareaIncompleta');
+    return e;
+  }
+
+  /* ---------- Catálogo ---------- */
+  function crear(base, almacen) {
+    almacen = almacen || almacenNavegador();
+    var inicial = base.map(function (c) {
+      var x = copia(c);
+      x.base = true;
+      x.published = true;
+      x.perfil = x.perfil || { alfa: 0.6, umbralAlto: 75, umbralMedio: 50 };
+      x.tasks.forEach(function (t) { t.base = true; });
+      return x;
+    });
+    var carreras = almacen.leer() || copia(inicial);
+
+    function guardar() { almacen.guardar(carreras); }
+    function buscar(id) {
+      var c = carreras.filter(function (x) { return x.id === id; })[0];
+      if (!c) throw new Error('No existe la carrera ' + id);
+      return c;
+    }
+
+    return {
+      MIN_TAREAS: MIN_TAREAS,
+
+      // El estudiante solo ve lo publicado; el administrador ve todo.
+      lista: function (usuario) {
+        var esAdmin = usuario && usuario.rol === 'admin';
+        return carreras.filter(function (c) { return esAdmin || c.published; });
+      },
+      obtener: function (id) { return buscar(id); },
+
+      registrarCarrera: function (usuario, datos) {
+        exigirAdmin(usuario, 'registrar carreras');
+        var c = {
+          id: 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1000),
+          icon: (datos.name.es.trim().charAt(0) || '?').toUpperCase(), color: 'cu',
+          name: { es: datos.name.es.trim(), en: (datos.name.en || '').trim() },
+          desc: { es: datos.desc.es.trim(), en: (datos.desc.en || '').trim() },
+          perfil: datos.perfil, tasks: [], published: false, base: false
+        };
+        var e = validarCarrera(c);
+        if (e.length) throw new Error('Datos incompletos: ' + e.join(', '));
+        carreras.push(c); guardar();
+        return c;
+      },
+
+      editarCarrera: function (usuario, id, datos) {
+        exigirAdmin(usuario, 'editar carreras');
+        var c = buscar(id), prueba = copia(c);
+        prueba.name = { es: datos.name.es.trim(), en: (datos.name.en || '').trim() };
+        prueba.desc = { es: datos.desc.es.trim(), en: (datos.desc.en || '').trim() };
+        prueba.perfil = datos.perfil;
+        var e = validarCarrera(prueba);
+        if (e.length) throw new Error('Datos incompletos: ' + e.join(', '));
+        c.name = prueba.name; c.desc = prueba.desc; c.perfil = prueba.perfil;
+        if (!c.base) c.icon = (c.name.es.charAt(0) || '?').toUpperCase();
+        guardar();
+        return c;
+      },
+
+      agregarTarea: function (usuario, id, tarea) {
+        exigirAdmin(usuario, 'agregar tareas');
+        var e = validarTarea(tarea);
+        if (e.length) throw new Error('Tarea incompleta: ' + e.join(', '));
+        var t = copia(tarea); t.base = false;
+        buscar(id).tasks.push(t); guardar();
+        return t;
+      },
+
+      // Solo se eliminan tareas agregadas por el administrador; las del MVP se conservan.
+      eliminarTarea: function (usuario, id, indice) {
+        exigirAdmin(usuario, 'eliminar tareas');
+        var c = buscar(id), t = c.tasks[indice];
+        if (!t) throw new Error('No existe la tarea');
+        if (t.base) throw new Error('Las tareas del MVP no se eliminan');
+        if (c.published && c.tasks.length - 1 < MIN_TAREAS) throw new Error('La carrera publicada quedaría con menos de ' + MIN_TAREAS + ' tareas');
+        c.tasks.splice(indice, 1); guardar();
+      },
+
+      publicar: function (usuario, id) {
+        exigirAdmin(usuario, 'publicar carreras');
+        var c = buscar(id), e = validarPublicacion(c);
+        if (e.length) throw new Error('No se puede publicar: ' + e.join(', '));
+        c.published = true; guardar();
+        return c;
+      },
+
+      // RF-36: despublicar no borra la carrera, sus tareas ni los resultados ya obtenidos.
+      despublicar: function (usuario, id) {
+        exigirAdmin(usuario, 'despublicar carreras');
+        buscar(id).published = false; guardar();
+      },
+
+      restablecer: function (usuario) {
+        exigirAdmin(usuario, 'restablecer el catálogo');
+        carreras = copia(inicial); almacen.borrar();
+      }
+    };
+  }
+
+  var api = {
+    MIN_TAREAS: MIN_TAREAS, crear: crear, validarTarea: validarTarea, validarCarrera: validarCarrera,
+    validarPublicacion: validarPublicacion, almacenNavegador: almacenNavegador, almacenMemoria: almacenMemoria
+  };
+  root.VocaSimCatalogo = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* VocaSim – Resultados de los estudiantes y panel del profesor en la demostración (HU18, RF-28 a RF-30).
+   Hay un solo profesor, del Colegio Max Planck. Solo él puede ver los resultados, y solo los de los
+   estudiantes de su colegio (aislamiento por colegio). Cada reporte que abre queda en la bitácora.
+   En la demo los datos se guardan en el navegador (localStorage); en las pruebas, en memoria. */
+(function (root) {
+  'use strict';
+
+  var COLEGIO = 'Colegio Max Planck';
+  var CLAVE = 'vocasim.resultados.v1';
+
+  function copia(x) { return JSON.parse(JSON.stringify(x)); }
+  function normal(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  }
+  // Un estudiante pertenece al colegio si el nombre que dio contiene «Max Planck» (con o sin espacio).
+  function esDelColegio(colegio) { return normal(colegio).indexOf('maxplanck') >= 0; }
+
+  function almacenNavegador() {
+    return {
+      leer: function () { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return null; } },
+      guardar: function (v) { try { localStorage.setItem(CLAVE, JSON.stringify(v)); } catch (e) { /* queda en memoria */ } },
+      borrar: function () { try { localStorage.removeItem(CLAVE); } catch (e) { /* nada */ } }
+    };
+  }
+  function almacenMemoria() {
+    var dato = null;
+    return { leer: function () { return dato ? copia(dato) : null; }, guardar: function (v) { dato = copia(v); }, borrar: function () { dato = null; } };
+  }
+
+  function C(es, en) { return { es: es, en: en }; }
+  var SW = C('Ingeniería de Software', 'Software Engineering'), MD = C('Medicina Humana', 'Medicine');
+  // Resultados de ejemplo para que el panel no empiece vacío (se marcan como «ejemplo»).
+  var EJEMPLOS = [
+    { id: 'e1', estudiante: 'Lucía Torres', correo: 'lucia.torres@maxplanck.edu.pe', colegio: COLEGIO, carreraId: 'sw', carrera: SW,
+      d: 87.5, i: 75, a: 82.5, nivel: 'alta', alfa: 0.6,
+      fortalezas: [C('Análisis de problemas', 'Problem analysis'), C('Programación', 'Programming'), C('Pruebas', 'Testing')],
+      dificultades: [C('Gestión del tiempo', 'Time management')], fecha: '2026-11-05T15:20:00', ejemplo: true },
+    { id: 'e2', estudiante: 'Diego Salas', correo: 'diego.salas@maxplanck.edu.pe', colegio: COLEGIO, carreraId: 'md', carrera: MD,
+      d: 60, i: 62.5, a: 61, nivel: 'media', alfa: 0.6,
+      fortalezas: [C('Comunicación', 'Communication'), C('Ética', 'Ethics')],
+      dificultades: [C('Diagnóstico', 'Diagnosis')], fecha: '2026-11-06T10:05:00', ejemplo: true },
+    { id: 'e3', estudiante: 'Valeria Ríos', correo: 'valeria.rios@maxplanck.edu.pe', colegio: COLEGIO, carreraId: 'sw', carrera: SW,
+      d: 45, i: 43.8, a: 44.5, nivel: 'baja', alfa: 0.6,
+      fortalezas: [C('Trabajo en equipo', 'Teamwork')],
+      dificultades: [C('Programación', 'Programming'), C('Seguridad', 'Security')], fecha: '2026-11-07T11:40:00', ejemplo: true }
+  ];
+
+  function exigirProfesor(usuario) {
+    if (!usuario || usuario.rol !== 'profesor') throw new Error('Acceso denegado: solo el profesor del colegio puede ver los resultados.');
+  }
+
+  function crear(almacen) {
+    almacen = almacen || almacenNavegador();
+    var datos = almacen.leer() || { resultados: [], bitacora: [] };
+    function guardar() { almacen.guardar(datos); }
+
+    return {
+      COLEGIO: COLEGIO,
+      esDelColegio: esDelColegio,
+
+      // Lo llama la demo cuando un estudiante termina una simulación.
+      registrar: function (usuario, r) {
+        if (!usuario || usuario.rol !== 'estudiante') return null;
+        var reg = copia(r);
+        reg.id = 'r' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+        reg.estudiante = usuario.nombre; reg.correo = usuario.correo || ''; reg.colegio = usuario.colegio;
+        reg.fecha = new Date().toISOString();
+        datos.resultados.push(reg); guardar();
+        return reg;
+      },
+
+      // RF-29: el profesor ve solo a los estudiantes de su colegio, del más reciente al más antiguo.
+      lista: function (usuario) {
+        exigirProfesor(usuario);
+        return datos.resultados.filter(function (r) { return esDelColegio(r.colegio); }).reverse()
+          .concat(EJEMPLOS.map(copia));
+      },
+
+      // RF-30: abrir un reporte es de solo lectura y queda registrado en la bitácora.
+      abrirReporte: function (usuario, id) {
+        var r = this.lista(usuario).filter(function (x) { return x.id === id; })[0];
+        if (!r) throw new Error('El reporte no existe o es de otro colegio');
+        datos.bitacora.push({ usuario: usuario.correo, estudiante: r.estudiante, carrera: r.carrera, fecha: new Date().toISOString() });
+        guardar();
+        return r;
+      },
+
+      bitacora: function (usuario) {
+        exigirProfesor(usuario);
+        return copia(datos.bitacora).reverse();
+      },
+
+      borrar: function (usuario) {
+        exigirProfesor(usuario);
+        datos = { resultados: [], bitacora: [] }; almacen.borrar();
+      }
+    };
+  }
+
+  var api = { COLEGIO: COLEGIO, crear: crear, esDelColegio: esDelColegio, almacenNavegador: almacenNavegador, almacenMemoria: almacenMemoria };
+  root.VocaSimResultados = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* VocaSim – Demostración interactiva: catálogo, tutorial, tareas de opción, una valoración de interés
+   al final y resultado de afinidad. El cálculo lo hace js/afinidad.js (sección 4.3.1 del informe),
+   el mismo código que verifican las pruebas de html/pruebas/. Funciona solo en el navegador. */
+(function () {
+  'use strict';
+
+  var UI = {
+    es: {
+      exit: 'Salir de la demo', hello: 'Hola, {nombre}', school: '{colegio} · modo demostración',
+      catTitle: 'Elige una carrera para simular', catLead: 'Vas a vivir un día de trabajo con tareas reales. Al final verás tu índice de afinidad.',
+      tasks: '{n} tareas', minutes: '{m} min aprox.', simulate: 'Simular',
+      tutTitle: 'Antes de empezar', tut1: 'Lee la situación de cada tarea y elige lo que harías.', tut2: 'El tiempo cuenta: cada tarea tiene un tiempo límite.',
+      tut3: 'Al terminar todas las tareas dirás cuánto te gustaron, de 1 a 5.', tut4: 'Al final verás tu afinidad, tus fortalezas y tus dificultades.',
+      start: 'Empezar', back: 'Volver al catálogo',
+      taskOf: 'Tarea {n} de {t}', time: 'Tiempo', limit: 'límite', confirm: 'Confirmar decisión', choose: 'Elige una opción para continuar.',
+      likeQ: '¿Cuánto te gustaron las tareas de {carrera}?', likeLead: 'Terminaste todas las tareas. Antes de ver tu resultado, cuéntanos qué tanto te gustaron.', rate: 'Elige una valoración para ver tu resultado.', like1: 'Nada', like5: 'Mucho', finish: 'Ver mi resultado', last: 'Último resultado: {a} ({nivel})',
+      resTitle: 'Tu resultado en {carrera}', affinity: 'Índice de afinidad', level: 'Nivel', perf: 'Desempeño (D)', interest: 'Interés (I)',
+      formula: 'A = {al} × D + {be} × I = {al} × {d} + {be} × {i} = {a}',
+      high: 'Alta', mid: 'Media', low: 'Baja', strengths: 'Fortalezas', difficulties: 'Dificultades', none: 'Ninguna en esta simulación.',
+      notice: 'Este resultado es orientativo: no es un diagnóstico ni decide tu carrera. Conversa con tu tutor.',
+      again: 'Volver al catálogo de carreras', print: 'Imprimir reporte',
+      score: 'puntaje', sec: 's',
+      // ---- Administrador de universidad (HU22, HU23) ----
+      adminSub: 'Administrador de universidad · modo demostración',
+      admTitle: 'Gestión de carreras', admLead: 'Registra carreras y tareas nuevas, sin programar. Solo las carreras publicadas aparecen en el catálogo de los estudiantes.',
+      admNew: '+ Nueva carrera', admPreview: 'Ver catálogo como estudiante', admBackPanel: 'Volver a la gestión de carreras', admPreviewBar: 'Vista previa: así ven el catálogo los estudiantes.',
+      admPublished: 'Publicada', admDraft: 'Borrador', admEdit: 'Editar y agregar tareas', admPublish: 'Publicar', admUnpublish: 'Despublicar',
+      admReset: 'Restablecer catálogo original', admResetSure: '¿Seguro? Pulsa otra vez para borrar los cambios',
+      admBaseTag: 'Carrera del MVP', admNewTag: 'Carrera nueva',
+      edNewTitle: 'Nueva carrera', edTitle: 'Editar: {carrera}', edData: '1. Datos de la carrera', edProfile: '2. Perfil de evaluación', edTasks: '3. Tareas ({n})', edAddTask: '4. Agregar una tarea',
+      edName: 'Nombre de la carrera', edDesc: 'Descripción breve', edEn: 'Traducción al inglés (opcional)', edNameEn: 'Nombre en inglés', edDescEn: 'Descripción en inglés',
+      edAlfa: 'Peso del desempeño α (0 a 1)', edAlto: 'Umbral de afinidad Alta', edMedio: 'Umbral de afinidad Media',
+      edSave: 'Guardar datos', edSaveNew: 'Registrar carrera', edSaved: 'Datos guardados.', edCreated: 'Carrera registrada como borrador. Ahora agrega sus tareas.',
+      edNoTasks: 'Todavía no tiene tareas.', edBaseTask: 'Tarea del MVP', edDelete: 'Eliminar', edLimitShort: 'límite {s} s',
+      tkComp: 'Competencia que mide', tkText: 'Situación o pregunta', tkOpt: 'Opción {n}', tkScore: 'Puntaje de la opción {n}', tkLimit: 'Tiempo límite (segundos)',
+      tkCompEn: 'Competencia en inglés', tkTextEn: 'Situación en inglés', tkOptEn: 'Opción {n} en inglés',
+      tkAdd: 'Agregar tarea', tkAdded: 'Tarea agregada.', tkHelp: 'Escribe 3 opciones y dale a cada una un puntaje de 0 a 10 (10 = la mejor decisión).',
+      pubOk: 'Carrera publicada: ya aparece en el catálogo de los estudiantes.', unpubOk: 'Carrera despublicada: los estudiantes ya no la ven, pero se conservan sus tareas y resultados.',
+      errNeedMin: 'Para publicar, la carrera necesita al menos {n} tareas completas.', errFields: 'Completa los campos marcados.', errProfile: 'Revisa el perfil: α entre 0 y 1 y umbral Media menor que umbral Alta.',
+      errDenied: 'Acceso denegado: esta acción es solo para el administrador.', back2: 'Volver',
+      // ---- Profesor del Colegio Max Planck (HU18, RF-28 a RF-30) ----
+      teacherSub: 'Profesor · {colegio} · modo demostración',
+      thTitle: 'Resultados de mis estudiantes · {colegio}', thLead: 'Solo ves a los estudiantes de tu colegio. Los reportes se abren en modo solo lectura y cada acceso queda registrado.',
+      kSims: 'Simulaciones completadas', kStudents: 'Estudiantes', kHigh: 'Con afinidad alta', kTop: 'Carrera más explorada',
+      fCareer: 'Carrera', fAll: 'Todas', fLevel: 'Nivel', fAllLevels: 'Todos', fSearch: 'Buscar estudiante', fSearchPh: 'Nombre o correo…',
+      cStudent: 'Estudiante', cCareer: 'Carrera', cAff: 'Afinidad', cDate: 'Fecha', cAction: 'Acción', viewReport: 'Ver reporte', sample: 'ejemplo',
+      noRows: 'No hay resultados con esos filtros.', thNote: 'Los resultados de ejemplo se muestran para que el panel no empiece vacío. Las simulaciones que terminen los estudiantes del Colegio Max Planck en este navegador aparecen arriba.',
+      logTitle: 'Bitácora de accesos ({n})', logEmpty: 'Todavía no has abierto ningún reporte.', logRow: '{fecha} · {estudiante} · {carrera}',
+      repTitle: 'Reporte de {estudiante}', repMeta: '{carrera} · {fecha} · solo lectura', repBack: 'Volver a los resultados', clear: 'Borrar resultados de la demo', clearSure: '¿Seguro? Pulsa otra vez para borrar',
+      none2: '—'
+    },
+    en: {
+      exit: 'Exit demo', hello: 'Hi, {nombre}', school: '{colegio} · demo mode',
+      catTitle: 'Choose a career to simulate', catLead: 'You will live a workday with real tasks. At the end you will see your affinity index.',
+      tasks: '{n} tasks', minutes: 'about {m} min', simulate: 'Simulate',
+      tutTitle: 'Before you start', tut1: 'Read each task and choose what you would do.', tut2: 'Time counts: each task has a time limit.',
+      tut3: 'After all the tasks you will rate how much you liked them, from 1 to 5.', tut4: 'At the end you will see your affinity, strengths and difficulties.',
+      start: 'Start', back: 'Back to catalog',
+      taskOf: 'Task {n} of {t}', time: 'Time', limit: 'limit', confirm: 'Confirm decision', choose: 'Choose an option to continue.',
+      likeQ: 'How much did you like the {carrera} tasks?', likeLead: 'You finished all the tasks. Before you see your result, tell us how much you liked them.', rate: 'Choose a rating to see your result.', like1: 'Not at all', like5: 'A lot', finish: 'See my result', last: 'Last result: {a} ({nivel})',
+      resTitle: 'Your result in {carrera}', affinity: 'Affinity index', level: 'Level', perf: 'Performance (D)', interest: 'Interest (I)',
+      formula: 'A = {al} × D + {be} × I = {al} × {d} + {be} × {i} = {a}',
+      high: 'High', mid: 'Medium', low: 'Low', strengths: 'Strengths', difficulties: 'Difficulties', none: 'None in this simulation.',
+      notice: 'This result is for guidance only: it is not a diagnosis and does not decide your career. Talk to your counselor.',
+      again: 'Back to the career catalog', print: 'Print report',
+      score: 'score', sec: 's',
+      adminSub: 'University administrator · demo mode',
+      admTitle: 'Career management', admLead: 'Register new careers and tasks without coding. Only published careers appear in the students\' catalog.',
+      admNew: '+ New career', admPreview: 'View catalog as a student', admBackPanel: 'Back to career management', admPreviewBar: 'Preview: this is how students see the catalog.',
+      admPublished: 'Published', admDraft: 'Draft', admEdit: 'Edit and add tasks', admPublish: 'Publish', admUnpublish: 'Unpublish',
+      admReset: 'Reset original catalog', admResetSure: 'Are you sure? Click again to delete the changes',
+      admBaseTag: 'MVP career', admNewTag: 'New career',
+      edNewTitle: 'New career', edTitle: 'Edit: {carrera}', edData: '1. Career details', edProfile: '2. Evaluation profile', edTasks: '3. Tasks ({n})', edAddTask: '4. Add a task',
+      edName: 'Career name', edDesc: 'Short description', edEn: 'English translation (optional)', edNameEn: 'Name in English', edDescEn: 'Description in English',
+      edAlfa: 'Performance weight α (0 to 1)', edAlto: 'High affinity threshold', edMedio: 'Medium affinity threshold',
+      edSave: 'Save details', edSaveNew: 'Register career', edSaved: 'Details saved.', edCreated: 'Career registered as a draft. Now add its tasks.',
+      edNoTasks: 'It has no tasks yet.', edBaseTask: 'MVP task', edDelete: 'Delete', edLimitShort: 'limit {s} s',
+      tkComp: 'Competency it measures', tkText: 'Situation or question', tkOpt: 'Option {n}', tkScore: 'Score of option {n}', tkLimit: 'Time limit (seconds)',
+      tkCompEn: 'Competency in English', tkTextEn: 'Situation in English', tkOptEn: 'Option {n} in English',
+      tkAdd: 'Add task', tkAdded: 'Task added.', tkHelp: 'Write 3 options and give each a score from 0 to 10 (10 = the best decision).',
+      pubOk: 'Career published: it now appears in the students\' catalog.', unpubOk: 'Career unpublished: students no longer see it, but its tasks and results are kept.',
+      errNeedMin: 'To publish, the career needs at least {n} complete tasks.', errFields: 'Complete the highlighted fields.', errProfile: 'Check the profile: α between 0 and 1 and the Medium threshold below the High one.',
+      errDenied: 'Access denied: this action is for the administrator only.', back2: 'Back',
+      teacherSub: 'Teacher · {colegio} · demo mode',
+      thTitle: 'My students\' results · {colegio}', thLead: 'You only see students from your school. Reports open in read-only mode and every access is logged.',
+      kSims: 'Completed simulations', kStudents: 'Students', kHigh: 'With high affinity', kTop: 'Most explored career',
+      fCareer: 'Career', fAll: 'All', fLevel: 'Level', fAllLevels: 'All', fSearch: 'Search student', fSearchPh: 'Name or email…',
+      cStudent: 'Student', cCareer: 'Career', cAff: 'Affinity', cDate: 'Date', cAction: 'Action', viewReport: 'View report', sample: 'sample',
+      noRows: 'No results match these filters.', thNote: 'Sample results are shown so the panel does not start empty. Simulations finished by Max Planck students in this browser appear at the top.',
+      logTitle: 'Access log ({n})', logEmpty: 'You have not opened any report yet.', logRow: '{fecha} · {estudiante} · {carrera}',
+      repTitle: '{estudiante}\'s report', repMeta: '{carrera} · {fecha} · read only', repBack: 'Back to results', clear: 'Delete demo results', clearSure: 'Are you sure? Click again to delete',
+      none2: '—'
+    }
+  };
+
+  // Cada opción tiene su puntaje (0 a 10). Cada tarea mide una competencia, tiene un límite de LIMITE s (si no indica otro) y pesa 1.
+  // Estas son las carreras del MVP; el administrador puede agregar otras desde la demo (js/catalogo.js).
+  var LIMITE = 120;
+  var CAREERS = [
+    {
+      id: 'sw', icon: '</>', color: 'sw',
+      name: { es: 'Ingeniería de Software', en: 'Software Engineering' },
+      desc: { es: 'Analiza, programa y prueba soluciones para un cliente.', en: 'Analyze, code and test solutions for a client.' },
+      tasks: [
+        { comp: { es: 'Análisis de problemas', en: 'Problem analysis' },
+          text: { es: 'Un cliente escribe: «La app no guarda mis notas». ¿Qué haces primero?', en: 'A client writes: "The app does not save my notes." What do you do first?' },
+          opts: [[{ es: 'Pido los pasos para reproducir el error y reviso los registros', en: 'Ask for the steps to reproduce the bug and check the logs' }, 10],
+                 [{ es: 'Le digo que desinstale y vuelva a instalar la app', en: 'Tell them to uninstall and reinstall the app' }, 4],
+                 [{ es: 'Reescribo todo el módulo de notas', en: 'Rewrite the whole notes module' }, 2]] },
+        { comp: { es: 'Programación', en: 'Programming' },
+          text: { es: 'Una función tarda mucho cuando la lista tiene miles de datos.', en: 'A function is very slow when the list has thousands of items.' },
+          opts: [[{ es: 'Mido dónde se demora y optimizo esa parte', en: 'Measure where it is slow and optimize that part' }, 10],
+                 [{ es: 'Pido un servidor más potente', en: 'Ask for a more powerful server' }, 4],
+                 [{ es: 'Lo dejo así: con pocos datos funciona', en: 'Leave it: it works with little data' }, 1]] },
+        { comp: { es: 'Pruebas', en: 'Testing' },
+          text: { es: 'Mañana se publica una nueva versión. ¿Qué haces hoy?', en: 'A new version is released tomorrow. What do you do today?' },
+          opts: [[{ es: 'Ejecuto las pruebas automáticas y reviso los casos límite', en: 'Run the automated tests and check edge cases' }, 10],
+                 [{ es: 'Pruebo solo la pantalla principal', en: 'Test only the main screen' }, 5],
+                 [{ es: 'Publico y espero los reportes de los usuarios', en: 'Release and wait for user reports' }, 1]] },
+        { comp: { es: 'Trabajo en equipo', en: 'Teamwork' },
+          text: { es: 'Tu compañero y tú cambiaron el mismo archivo y Git muestra un conflicto.', en: 'You and a teammate changed the same file and Git shows a conflict.' },
+          opts: [[{ es: 'Reviso los cambios con él y los combinamos', en: 'Review the changes with them and merge them' }, 10],
+                 [{ es: 'Espero a que él lo resuelva', en: 'Wait for them to fix it' }, 4],
+                 [{ es: 'Borro sus cambios y dejo los míos', en: 'Delete their changes and keep mine' }, 1]] },
+        { comp: { es: 'Planificación', en: 'Planning' },
+          text: { es: 'El cliente pide una función nueva «para mañana».', en: 'The client asks for a new feature "for tomorrow".' },
+          opts: [[{ es: 'La estimo con el equipo y la prioriza el cliente en el backlog', en: 'Estimate it with the team and let the client prioritize it in the backlog' }, 10],
+                 [{ es: 'Le prometo que estará mañana', en: 'Promise it will be ready tomorrow' }, 3],
+                 [{ es: 'La rechazo sin analizarla', en: 'Reject it without analysis' }, 2]] },
+        { comp: { es: 'Seguridad', en: 'Security' },
+          text: { es: 'Descubres que las contraseñas se guardan como texto plano.', en: 'You find out that passwords are stored as plain text.' },
+          opts: [[{ es: 'Las guardo con un hash seguro y aviso al equipo', en: 'Store them with a secure hash and tell the team' }, 10],
+                 [{ es: 'Oculto esa tabla en la base de datos', en: 'Hide that table in the database' }, 3],
+                 [{ es: 'Lo dejo así: nadie lo ha notado', en: 'Leave it: nobody has noticed' }, 0]] }
+      ]
+    },
+    {
+      id: 'md', icon: '+', color: 'md',
+      name: { es: 'Medicina Humana', en: 'Medicine' },
+      desc: { es: 'Atiende pacientes en un consultorio y en emergencia.', en: 'Care for patients in a clinic and in the emergency room.' },
+      tasks: [
+        { comp: { es: 'Entrevista clínica', en: 'Clinical interview' },
+          text: { es: 'Llega un paciente con fiebre y dolor de garganta. ¿Qué haces primero?', en: 'A patient arrives with fever and a sore throat. What do you do first?' },
+          opts: [[{ es: 'Pregunto sus síntomas, desde cuándo los tiene y sus antecedentes', en: 'Ask about symptoms, how long they have had them and their history' }, 10],
+                 [{ es: 'Le receto antibióticos de inmediato', en: 'Prescribe antibiotics right away' }, 2],
+                 [{ es: 'Lo envío a casa sin examinarlo', en: 'Send them home without an exam' }, 1]] },
+        { comp: { es: 'Diagnóstico', en: 'Diagnosis' },
+          text: { es: 'Al examinarlo ves placas en las amígdalas y ganglios inflamados.', en: 'On examination you see plaques on the tonsils and swollen lymph nodes.' },
+          opts: [[{ es: 'Pido una prueba rápida de estreptococo', en: 'Order a rapid strep test' }, 10],
+                 [{ es: 'Doy el diagnóstico sin más pruebas', en: 'Give a diagnosis without more tests' }, 5],
+                 [{ es: 'Pido una tomografía', en: 'Order a CT scan' }, 2]] },
+        { comp: { es: 'Comunicación', en: 'Communication' },
+          text: { es: 'La madre del paciente está muy preocupada.', en: 'The patient\'s mother is very worried.' },
+          opts: [[{ es: 'Le explico con palabras sencillas el diagnóstico y el tratamiento', en: 'Explain the diagnosis and treatment in simple words' }, 10],
+                 [{ es: 'Uso términos técnicos para que confíe en mí', en: 'Use technical terms so she trusts me' }, 3],
+                 [{ es: 'Evito hablar con ella', en: 'Avoid talking to her' }, 1]] },
+        { comp: { es: 'Urgencias', en: 'Emergency care' },
+          text: { es: 'En emergencia llegan dos pacientes: uno con dolor en el pecho y otro con un corte leve.', en: 'Two patients arrive at the ER: one with chest pain and one with a minor cut.' },
+          opts: [[{ es: 'Atiendo primero al del dolor en el pecho', en: 'See the chest pain patient first' }, 10],
+                 [{ es: 'Los atiendo por orden de llegada', en: 'See them in order of arrival' }, 3],
+                 [{ es: 'Atiendo primero el corte porque es más rápido', en: 'Treat the cut first because it is faster' }, 2]] },
+        { comp: { es: 'Ética', en: 'Ethics' },
+          text: { es: 'Un amigo te pide ver la historia clínica de un paciente que conoce.', en: 'A friend asks to see the medical record of a patient they know.' },
+          opts: [[{ es: 'Me niego: la información es confidencial', en: 'Refuse: the information is confidential' }, 10],
+                 [{ es: 'Le muestro solo un resumen', en: 'Show only a summary' }, 2],
+                 [{ es: 'Le envío una foto', en: 'Send a photo' }, 1]] },
+        { comp: { es: 'Prevención', en: 'Prevention' },
+          text: { es: 'Notas que varios niños del barrio no tienen sus vacunas completas.', en: 'You notice several children in the area are missing vaccines.' },
+          opts: [[{ es: 'Coordino una campaña de vacunación con el centro de salud', en: 'Organize a vaccination campaign with the health center' }, 10],
+                 [{ es: 'Espero a que los padres los traigan', en: 'Wait for the parents to bring them' }, 4],
+                 [{ es: 'No es mi responsabilidad', en: 'It is not my responsibility' }, 0]] }
+      ]
+    }
+  ];
+
+  var A = window.VocaSimAfinidad;
+  // En modo de pruebas el catálogo vive en memoria, para no tocar lo que el visitante guardó.
+  var store = window.VocaSimCatalogo.crear(CAREERS,
+    /[?&]pruebas=/.test(location.search) ? window.VocaSimCatalogo.almacenMemoria() : window.VocaSimCatalogo.almacenNavegador());
+  var results = window.VocaSimResultados.crear(
+    /[?&]pruebas=/.test(location.search) ? window.VocaSimResultados.almacenMemoria() : window.VocaSimResultados.almacenNavegador());
+  var ESTUDIANTE = { rol: 'estudiante' };
+  var app, view, who, sub, timerId;
+  var clock = function () { return Date.now(); };   // reemplazable en las pruebas de integración
+  var state = { user: null, career: null, idx: 0, choice: null, start: 0, secs: 0, results: [], like: null, phase: 'catalog', history: {} };
+
+  function lang() { return (window.VocaSimLang && window.VocaSimLang()) || 'es'; }
+  function t(key, data) {
+    var s = (UI[lang()] || UI.es)[key] || key;
+    return data ? s.replace(/\{(\w+)\}/g, function (_, k) { return data[k] !== undefined ? data[k] : ''; }) : s;
+  }
+  function L(obj) { return (obj && (obj[lang()] || obj.es)) || ''; }
+  function isAdmin() { return !!state.user && state.user.rol === 'admin'; }
+  function isTeacher() { return !!state.user && state.user.rol === 'profesor'; }
+  function limitOf(task) { return task.limite || LIMITE; }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function toTop() { if (app) app.scrollTop = 0; }
+  function round1(x) { return Math.round(x * 10) / 10; }
+
+  // ---------- pantallas ----------
+  function renderHeader() {
+    who.textContent = t('hello', { nombre: state.user.nombre });
+    sub.textContent = isAdmin() ? t('adminSub') : isTeacher() ? t('teacherSub', { colegio: state.user.colegio }) : t('school', { colegio: state.user.colegio });
+    document.getElementById('app-exit').textContent = t('exit');
+  }
+
+  function renderCatalog() {
+    if (isTeacher()) { renderTeacher(); return; }   // el profesor no simula: solo ve resultados
+    state.phase = 'catalog';
+    toTop();
+    // El catálogo del estudiante solo muestra carreras publicadas (también en la vista previa del administrador).
+    var careers = store.lista(ESTUDIANTE);
+    view.innerHTML = (isAdmin() ? '<div class="adm-preview"><span>' + esc(t('admPreviewBar')) + '</span>' +
+        '<button class="btn btn-ghost" id="adm-back">' + esc(t('admBackPanel')) + '</button></div>' : '') +
+      '<h2>' + esc(t('catTitle')) + '</h2><p class="app-lead">' + esc(t('catLead')) + '</p>' +
+      '<div class="app-cards">' + careers.map(function (c) {
+        return '<article class="card app-career"><div class="career-band ' + c.color + '">' + esc(c.icon) + '</div>' +
+          '<h3>' + esc(L(c.name)) + '</h3><p>' + esc(L(c.desc)) + '</p>' +
+          '<p class="tags"><span>' + esc(t('tasks', { n: c.tasks.length })) + '</span><span>' + esc(t('minutes', { m: Math.max(5, c.tasks.length * 4) })) + '</span></p>' +
+          (state.history[c.id] ? '<p class="app-last">' + esc(t('last', { a: state.history[c.id].a, nivel: t(state.history[c.id].level) })) + '</p>' : '') +
+          '<button class="btn btn-primary" data-career="' + c.id + '">' + esc(t('simulate')) + '</button></article>';
+      }).join('') + '</div>';
+    view.querySelectorAll('[data-career]').forEach(function (b) {
+      b.addEventListener('click', function () { state.career = store.obtener(b.getAttribute('data-career')); renderTutorial(); });
+    });
+    var back = document.getElementById('adm-back');
+    if (back) back.addEventListener('click', renderAdmin);
+  }
+
+  function renderTutorial() {
+    state.phase = 'tutorial';
+    toTop();
+    view.innerHTML = '<div class="card app-panel"><h2>' + esc(t('tutTitle')) + '</h2><ol class="app-steps">' +
+      ['tut1', 'tut2', 'tut3', 'tut4'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ol>' +
+      '<div class="ok-actions"><button class="btn btn-ghost" id="tut-back">' + esc(t('back')) + '</button>' +
+      '<button class="btn btn-primary" id="tut-start">' + esc(t('start')) + '</button></div></div>';
+    document.getElementById('tut-back').addEventListener('click', renderCatalog);
+    document.getElementById('tut-start').addEventListener('click', function () {
+      state.idx = 0; state.results = []; renderTask(true);
+    });
+  }
+
+  function sceneSVG(c) {
+    if (c.color === 'cu') {   // carreras registradas por el administrador: escena genérica de trabajo
+      return '<svg viewBox="0 0 220 160" role="img" aria-hidden="true"><rect x="10" y="125" width="200" height="10" rx="3" fill="#9AA3C7"/>' +
+        '<rect x="30" y="40" width="80" height="58" rx="6" fill="#FFFFFF" stroke="#7A4FD6" stroke-width="3"/>' +
+        '<rect x="40" y="52" width="40" height="6" rx="3" fill="#7A4FD6"/><rect x="40" y="66" width="58" height="6" rx="3" fill="#C9B8F2"/><rect x="40" y="80" width="50" height="6" rx="3" fill="#C9B8F2"/>' +
+        '<circle cx="160" cy="58" r="14" fill="#F2C9A0"/><rect x="146" y="74" width="28" height="44" rx="10" fill="#7A4FD6"/>' +
+        '<circle cx="120" cy="108" r="12" fill="#FFB547"/><path d="M114 108 l4 4 l8 -8" fill="none" stroke="#1D2433" stroke-width="2.5"/></svg>';
+    }
+    if (c.id === 'sw') {
+      return '<svg viewBox="0 0 220 160" role="img" aria-hidden="true"><rect x="10" y="125" width="200" height="10" rx="3" fill="#9AA3C7"/>' +
+        '<rect x="45" y="60" width="90" height="62" rx="6" fill="#1D2433"/><rect x="52" y="67" width="76" height="46" rx="3" fill="#6C7BFF"/>' +
+        '<polyline points="58,104 72,92 84,98 100,80 118,86" fill="none" stroke="#FFB547" stroke-width="4" stroke-linecap="round"/>' +
+        '<rect x="80" y="122" width="20" height="5" fill="#1D2433"/><circle cx="170" cy="58" r="14" fill="#F2C9A0"/>' +
+        '<rect x="156" y="74" width="28" height="44" rx="10" fill="#3B4CCA"/><rect x="150" y="98" width="30" height="24" rx="4" fill="#FFB547"/></svg>';
+    }
+    return '<svg viewBox="0 0 220 160" role="img" aria-hidden="true"><rect x="10" y="125" width="200" height="10" rx="3" fill="#9AA3C7"/>' +
+      '<rect x="30" y="95" width="100" height="30" rx="6" fill="#B2DFDB"/><circle cx="55" cy="90" r="12" fill="#F2C9A0"/>' +
+      '<circle cx="165" cy="50" r="14" fill="#F2C9A0"/><rect x="150" y="66" width="30" height="52" rx="10" fill="#FFFFFF" stroke="#00897B" stroke-width="3"/>' +
+      '<path d="M158 72 q7 22 14 0" fill="none" stroke="#1D2433" stroke-width="2.5"/><circle cx="165" cy="96" r="4" fill="#1D2433"/>' +
+      '<rect x="185" y="30" width="22" height="22" rx="4" fill="#00897B"/><rect x="194" y="34" width="4" height="14" fill="#fff"/><rect x="189" y="39" width="14" height="4" fill="#fff"/></svg>';
+  }
+
+  function taskHead(c, total) {
+    var pct = Math.round(state.idx / total * 100);
+    return '<div class="app-task-head"><strong>' + esc(L(c.name)) + '</strong>' +
+      '<span>' + esc(t('taskOf', { n: state.idx + 1, t: total })) + '</span>' +
+      '<span class="app-timer">' + esc(t('time')) + ': <b id="app-time">' + Math.floor(elapsed()) + ' ' + t('sec') + '</b> / ' +
+      esc(t('limit')) + ' ' + limitOf(c.tasks[state.idx]) + ' ' + t('sec') + '</span></div>' +
+      '<div class="app-progress"><i style="width:' + pct + '%"></i></div>';
+  }
+
+  function elapsed() { return (clock() - state.start) / 1000; }
+
+  function renderTask(fresh) {
+    state.phase = 'task';
+    var c = state.career, task = c.tasks[state.idx], total = c.tasks.length;
+    if (fresh) { state.choice = null; state.start = clock(); toTop(); }
+    view.innerHTML = taskHead(c, total) +
+      '<div class="app-task card"><div class="app-scene">' + sceneSVG(c) +
+      '<p class="app-comp">' + esc(L(task.comp)) + '</p></div>' +
+      '<div class="app-q"><p class="app-text">' + esc(L(task.text)) + '</p><div class="app-opts" role="radiogroup">' +
+      task.opts.map(function (o, i) {
+        return '<button type="button" role="radio" aria-checked="' + (state.choice === i) + '" class="app-opt' +
+          (state.choice === i ? ' sel' : '') + '" data-opt="' + i + '">' + esc(L(o[0])) + '</button>';
+      }).join('') + '</div><p class="form-error" id="app-err" hidden>' + esc(t('choose')) + '</p>' +
+      '<button class="btn btn-primary btn-lg" id="app-confirm">' + esc(t('confirm')) + '</button></div></div>';
+    view.querySelectorAll('[data-opt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.choice = +b.getAttribute('data-opt');
+        document.getElementById('app-err').hidden = true;
+        view.querySelectorAll('[data-opt]').forEach(function (x) {
+          var on = +x.getAttribute('data-opt') === state.choice;
+          x.classList.toggle('sel', on); x.setAttribute('aria-checked', String(on));
+        });
+      });
+    });
+    document.getElementById('app-confirm').addEventListener('click', confirmTask);
+    clearInterval(timerId);
+    timerId = setInterval(tick, 1000);
+  }
+
+  function tick() {
+    var el = document.getElementById('app-time');
+    if (el && state.phase === 'task') el.textContent = Math.floor(elapsed()) + ' ' + t('sec');
+  }
+
+  // Confirmar la decisión detiene el reloj y pasa a la siguiente tarea. La valoración de interés
+  // se pide una sola vez, al terminar todas las tareas.
+  function confirmTask() {
+    if (state.choice === null) { document.getElementById('app-err').hidden = false; return; }
+    clearInterval(timerId);
+    var task = state.career.tasks[state.idx];
+    state.results[state.idx] = {
+      tarea: state.idx,
+      puntaje: A.calificar({ tipo: 'opcion', opciones: task.opts.map(function (o, i) { return { id: i, puntaje: o[1] }; }) }, state.choice),
+      segundos: elapsed(), limite: limitOf(task), peso: 1
+    };
+    if (state.idx < state.career.tasks.length - 1) { state.idx += 1; renderTask(true); }
+    else { state.like = null; renderLike(); }
+  }
+
+  function renderLike() {
+    state.phase = 'like';
+    toTop();
+    var c = state.career;
+    view.innerHTML = '<div class="card app-panel"><h2>' + esc(t('likeQ', { carrera: L(c.name) })) + '</h2>' +
+      '<p class="app-lead">' + esc(t('likeLead')) + '</p>' +
+      '<div class="app-like" role="radiogroup" aria-label="' + esc(t('likeQ', { carrera: L(c.name) })) + '">' + [1, 2, 3, 4, 5].map(function (n) {
+        return '<button type="button" role="radio" aria-checked="' + (state.like === n) + '" class="app-star' + (state.like === n ? ' sel' : '') +
+          '" data-like="' + n + '">' + n + '</button>';
+      }).join('') + '</div><div class="app-like-legend"><span>1 · ' + esc(t('like1')) + '</span><span>5 · ' + esc(t('like5')) + '</span></div>' +
+      '<p class="form-error" id="app-err" hidden>' + esc(t('rate')) + '</p>' +
+      '<div class="ok-actions"><button class="btn btn-primary btn-lg" id="app-next">' + esc(t('finish')) + '</button></div></div>';
+    view.querySelectorAll('[data-like]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.like = +b.getAttribute('data-like');
+        document.getElementById('app-err').hidden = true;
+        view.querySelectorAll('[data-like]').forEach(function (x) {
+          var on = +x.getAttribute('data-like') === state.like;
+          x.classList.toggle('sel', on); x.setAttribute('aria-checked', String(on));
+        });
+      });
+    });
+    document.getElementById('app-next').addEventListener('click', function () {
+      if (!state.like) { document.getElementById('app-err').hidden = false; return; }
+      // La misma valoración final se aplica a la simulación completa (I = 100 × (v − 1) / 4).
+      state.results.forEach(function (r) { r.valoracion = state.like; });
+      saveForTeacher();
+      renderResult();
+    });
+  }
+
+  // Guarda el resultado para el panel del profesor (solo si quien simula es un estudiante).
+  function saveForTeacher() {
+    var c = state.career;
+    var dec = state.results.map(function (x) {
+      var o = {}, k; for (k in x) o[k] = x[k];
+      o.competencia = c.tasks[x.tarea].comp.es;
+      return o;
+    });
+    var r = A.calcular(dec, c.perfil);
+    function comp(es) { return c.tasks.filter(function (tk) { return tk.comp.es === es; })[0].comp; }
+    results.registrar(state.user, {
+      carreraId: c.id, carrera: { es: c.name.es, en: c.name.en || '' },
+      d: A.redondear(r.d), i: A.redondear(r.i), a: A.redondear(r.a), nivel: r.nivel, alfa: r.alfa,
+      fortalezas: r.fortalezas.map(comp), dificultades: r.dificultades.map(comp)
+    });
+  }
+
+  var LEVEL_KEY = { alta: 'high', media: 'mid', baja: 'low' };
+
+  function compute() {
+    var c = state.career;
+    var dec = state.results.map(function (x) {   // el nombre de la competencia se toma en el idioma actual
+      var o = {}, k; for (k in x) o[k] = x[k];
+      o.competencia = L(c.tasks[x.tarea].comp);
+      return o;
+    });
+    var r = A.calcular(dec, c.perfil);
+    return {
+      d: A.redondear(r.d), i: A.redondear(r.i), a: A.redondear(r.a), level: LEVEL_KEY[r.nivel], alfa: r.alfa,
+      fortalezas: r.fortalezas, dificultades: r.dificultades
+    };
+  }
+
+  function renderResult() {
+    state.phase = 'result';
+    toTop();
+    var c = state.career;
+    var res = compute();
+    state.history[c.id] = { a: res.a, level: res.level };
+    var R = 54, C = 2 * Math.PI * R, off = C * (1 - res.a / 100);
+    function list(arr) { return arr.length ? '<ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>' + esc(t('none')) + '</p>'; }
+    view.innerHTML = '<h2>' + esc(t('resTitle', { carrera: L(c.name) })) + '</h2>' +
+      '<div class="app-result"><div class="card app-score">' +
+      '<svg viewBox="0 0 140 140" class="app-donut" role="img" aria-label="' + esc(t('affinity')) + ' ' + res.a + '">' +
+      '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="#E8EBF6" stroke-width="14"/>' +
+      '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="#FFB547" stroke-width="14" stroke-linecap="round" stroke-dasharray="' +
+      C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 70 70)"/>' +
+      '<text x="70" y="78" text-anchor="middle" font-size="28" font-weight="800" fill="#1D2433" id="res-a">' + res.a + '</text></svg>' +
+      '<p class="app-score-label">' + esc(t('affinity')) + '</p><span class="badge lvl-' + res.level + '" id="res-level" data-level="' + res.level + '">' + esc(t('level')) + ': ' + esc(t(res.level)) + '</span></div>' +
+      '<div class="card app-detail">' +
+      '<div class="meter"><span>' + esc(t('perf')) + '</span><span class="bar"><i style="width:' + res.d + '%"></i></span><span id="res-d">' + res.d + '</span></div>' +
+      '<div class="meter"><span>' + esc(t('interest')) + '</span><span class="bar"><i class="amber" style="width:' + res.i + '%"></i></span><span id="res-i">' + res.i + '</span></div>' +
+      '<p class="formula">' + esc(t('formula', { al: res.alfa, be: A.redondear(1 - res.alfa, 2), d: res.d, i: res.i, a: res.a })) + '</p>' +
+      '<div class="app-sd"><div><h3>' + esc(t('strengths')) + '</h3><div id="res-str">' + list(res.fortalezas) + '</div></div><div><h3>' + esc(t('difficulties')) + '</h3><div id="res-dif">' + list(res.dificultades) + '</div></div></div>' +
+      '<p class="note" id="res-notice">' + esc(t('notice')) + '</p></div></div>' +
+      '<div class="ok-actions"><button class="btn btn-primary" id="res-again">' + esc(t('again')) + '</button>' +
+      '<button class="btn btn-ghost" id="res-print">' + esc(t('print')) + '</button></div>';
+    document.getElementById('res-again').addEventListener('click', renderCatalog);
+    document.getElementById('res-print').addEventListener('click', function () { window.print(); });
+  }
+
+  // ================= Administrador de universidad (HU22, HU23, RF-34 a RF-36) =================
+  // Cada acción vuelve a verificar el rol; el catálogo (js/catalogo.js) también lo exige.
+  function guard() {
+    if (isAdmin()) return true;
+    renderCatalog();
+    return false;
+  }
+
+  function flash(msg, ok) {
+    var el = document.getElementById('adm-msg');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'adm-msg ' + (ok ? 'ok' : 'ko');
+    el.hidden = false;
+  }
+
+  function errorText(e) {
+    var m = String(e && e.message || e);
+    if (/minimoTareas|tareaIncompleta/.test(m)) return t('errNeedMin', { n: store.MIN_TAREAS });
+    if (/alfa|umbrales/.test(m)) return t('errProfile');
+    if (/Acceso denegado/.test(m)) return t('errDenied');
+    return t('errFields');
+  }
+
+  function renderAdmin(msg, ok) {
+    if (!guard()) return;
+    clearInterval(timerId);
+    state.phase = 'admin';
+    toTop();
+    var list = store.lista(state.user);
+    view.innerHTML = '<div class="adm-head"><div><h2>' + esc(t('admTitle')) + '</h2><p class="app-lead">' + esc(t('admLead')) + '</p></div>' +
+      '<div class="adm-head-actions"><button class="btn btn-primary" id="adm-new">' + esc(t('admNew')) + '</button>' +
+      '<button class="btn btn-ghost" id="adm-preview">' + esc(t('admPreview')) + '</button></div></div>' +
+      '<p class="adm-msg" id="adm-msg" role="status" hidden></p>' +
+      '<div class="adm-list">' + list.map(function (c) {
+        return '<article class="card adm-row" data-row="' + c.id + '"><div class="career-band mini ' + c.color + '">' + esc(c.icon) + '</div>' +
+          '<div class="adm-info"><h3>' + esc(L(c.name)) + '</h3><p>' + esc(t('tasks', { n: c.tasks.length })) + ' · ' + esc(t(c.base ? 'admBaseTag' : 'admNewTag')) + '</p></div>' +
+          '<span class="state ' + (c.published ? 'pub' : 'draft') + '" data-state="' + (c.published ? 'pub' : 'draft') + '">' + esc(t(c.published ? 'admPublished' : 'admDraft')) + '</span>' +
+          '<div class="adm-actions"><button class="btn btn-ghost" data-edit="' + c.id + '">' + esc(t('admEdit')) + '</button>' +
+          (c.published ? '<button class="btn btn-ghost" data-unpub="' + c.id + '">' + esc(t('admUnpublish')) + '</button>'
+                       : '<button class="btn btn-primary" data-pub="' + c.id + '">' + esc(t('admPublish')) + '</button>') +
+          '</div></article>';
+      }).join('') + '</div>' +
+      '<p class="adm-reset"><button class="linklike" id="adm-reset">' + esc(t('admReset')) + '</button></p>';
+    if (msg) flash(msg, ok);
+    document.getElementById('adm-new').addEventListener('click', function () { renderEditor(null); });
+    document.getElementById('adm-preview').addEventListener('click', function () { if (guard()) renderCatalog(); });
+    view.querySelectorAll('[data-edit]').forEach(function (b) { b.addEventListener('click', function () { renderEditor(b.getAttribute('data-edit')); }); });
+    view.querySelectorAll('[data-pub]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!guard()) return;
+        try { store.publicar(state.user, b.getAttribute('data-pub')); renderAdmin(t('pubOk'), true); }
+        catch (e) { flash(errorText(e), false); }
+      });
+    });
+    view.querySelectorAll('[data-unpub]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!guard()) return;
+        store.despublicar(state.user, b.getAttribute('data-unpub'));
+        renderAdmin(t('unpubOk'), true);
+      });
+    });
+    var reset = document.getElementById('adm-reset'), armed = false;
+    reset.addEventListener('click', function () {
+      if (!guard()) return;
+      if (!armed) { armed = true; reset.textContent = t('admResetSure'); return; }
+      store.restablecer(state.user); state.history = {}; renderAdmin();
+    });
+  }
+
+  function field(id, label, value, attrs) {
+    return '<div class="adm-field"><label for="' + id + '">' + esc(label) + '</label><input id="' + id + '" value="' + esc(value === undefined ? '' : value) + '"' + (attrs || '') + '></div>';
+  }
+  function area(id, label, value) {
+    return '<div class="adm-field"><label for="' + id + '">' + esc(label) + '</label><textarea id="' + id + '" rows="2">' + esc(value || '') + '</textarea></div>';
+  }
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function num(id) { var v = val(id); return v === '' ? NaN : Number(v.replace(',', '.')); }
+  function mark(ids) {
+    view.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.setAttribute('aria-invalid', 'true'); });
+  }
+
+  function renderEditor(id, keep) {
+    if (!guard()) return;
+    state.phase = 'adminEdit';
+    state.editId = id;
+    if (!keep) toTop();
+    var c = id ? store.obtener(id) : null;
+    var p = (c && c.perfil) || { alfa: 0.6, umbralAlto: 75, umbralMedio: 50 };
+    var tasksHtml = c ? (c.tasks.length ? '<ol class="adm-tasks">' + c.tasks.map(function (tk, i) {
+      return '<li><div><strong>' + esc(L(tk.comp)) + '</strong> · <span class="muted">' + esc(t('edLimitShort', { s: limitOf(tk) })) + '</span><br>' + esc(L(tk.text)) +
+        '<ul class="adm-opts">' + tk.opts.map(function (o) { return '<li>' + esc(L(o[0])) + ' <b>(' + o[1] + ')</b></li>'; }).join('') + '</ul></div>' +
+        (tk.base ? '<span class="state base">' + esc(t('edBaseTask')) + '</span>' : '<button class="btn btn-ghost btn-sm" data-del="' + i + '">' + esc(t('edDelete')) + '</button>') + '</li>';
+    }).join('') + '</ol>' : '<p class="muted">' + esc(t('edNoTasks')) + '</p>') : '';
+
+    view.innerHTML = '<p><button class="linklike" id="ed-back">← ' + esc(t('admBackPanel')) + '</button></p>' +
+      '<h2>' + esc(c ? t('edTitle', { carrera: L(c.name) }) : t('edNewTitle')) + '</h2>' +
+      '<p class="adm-msg" id="adm-msg" role="status" hidden></p>' +
+      '<form class="card adm-form" id="ed-form" novalidate><h3>' + esc(t('edData')) + '</h3>' +
+      field('ed-name', t('edName'), c ? c.name.es : '') + area('ed-desc', t('edDesc'), c ? c.desc.es : '') +
+      '<details' + (c && (c.name.en || c.desc.en) ? ' open' : '') + '><summary>' + esc(t('edEn')) + '</summary>' +
+      field('ed-name-en', t('edNameEn'), c ? c.name.en : '') + area('ed-desc-en', t('edDescEn'), c ? c.desc.en : '') + '</details>' +
+      '<h3>' + esc(t('edProfile')) + '</h3><div class="adm-grid3">' +
+      field('ed-alfa', t('edAlfa'), p.alfa, ' inputmode="decimal"') + field('ed-alto', t('edAlto'), p.umbralAlto, ' inputmode="numeric"') +
+      field('ed-medio', t('edMedio'), p.umbralMedio, ' inputmode="numeric"') + '</div>' +
+      '<div class="ok-actions"><button class="btn btn-primary" type="submit" id="ed-save">' + esc(t(c ? 'edSave' : 'edSaveNew')) + '</button></div></form>' +
+      (c ? '<section class="card adm-form"><h3>' + esc(t('edTasks', { n: c.tasks.length })) + '</h3>' + tasksHtml + '</section>' +
+        '<form class="card adm-form" id="tk-form" novalidate><h3>' + esc(t('edAddTask')) + '</h3><p class="muted">' + esc(t('tkHelp')) + '</p>' +
+        field('tk-comp', t('tkComp'), '') + area('tk-text', t('tkText'), '') +
+        [1, 2, 3].map(function (n) {
+          return '<div class="adm-opt-row">' + field('tk-o' + n, t('tkOpt', { n: n }), '') +
+            field('tk-s' + n, t('tkScore', { n: n }), '', ' inputmode="numeric" class="score"') + '</div>';
+        }).join('') +
+        field('tk-lim', t('tkLimit'), LIMITE, ' inputmode="numeric"') +
+        '<details><summary>' + esc(t('edEn')) + '</summary>' + field('tk-comp-en', t('tkCompEn'), '') + area('tk-text-en', t('tkTextEn'), '') +
+        [1, 2, 3].map(function (n) { return field('tk-o' + n + '-en', t('tkOptEn', { n: n }), ''); }).join('') + '</details>' +
+        '<div class="ok-actions"><button class="btn btn-primary" type="submit" id="tk-add">' + esc(t('tkAdd')) + '</button></div></form>' +
+        '<div class="ok-actions">' + (c.published ? '<button class="btn btn-ghost" data-unpub="' + c.id + '">' + esc(t('admUnpublish')) + '</button>'
+          : '<button class="btn btn-primary btn-lg" data-pub="' + c.id + '">' + esc(t('admPublish')) + '</button>') + '</div>' : '');
+
+    document.getElementById('ed-back').addEventListener('click', function () { renderAdmin(); });
+
+    document.getElementById('ed-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!guard()) return;
+      var datos = {
+        name: { es: val('ed-name'), en: val('ed-name-en') }, desc: { es: val('ed-desc'), en: val('ed-desc-en') },
+        perfil: { alfa: num('ed-alfa'), umbralAlto: num('ed-alto'), umbralMedio: num('ed-medio') }
+      };
+      var bad = [];
+      if (!datos.name.es) bad.push('ed-name');
+      if (!datos.desc.es) bad.push('ed-desc');
+      var errs = window.VocaSimCatalogo.validarCarrera(datos);
+      if (errs.indexOf('alfa') >= 0) bad.push('ed-alfa');
+      if (errs.indexOf('umbrales') >= 0) bad.push('ed-alto', 'ed-medio');
+      mark(bad);
+      if (bad.length) { flash(errorText({ message: errs.join(',') }), false); return; }
+      try {
+        if (c) { store.editarCarrera(state.user, c.id, datos); renderEditor(c.id, true); flash(t('edSaved'), true); }
+        else { var nueva = store.registrarCarrera(state.user, datos); renderEditor(nueva.id); flash(t('edCreated'), true); }
+      } catch (e) { flash(errorText(e), false); }
+    });
+
+    if (!c) return;
+
+    document.getElementById('tk-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!guard()) return;
+      var tarea = {
+        comp: { es: val('tk-comp'), en: val('tk-comp-en') }, text: { es: val('tk-text'), en: val('tk-text-en') },
+        opts: [1, 2, 3].map(function (n) { return [{ es: val('tk-o' + n), en: val('tk-o' + n + '-en') }, num('tk-s' + n)]; }),
+        limite: num('tk-lim')
+      };
+      var errs = window.VocaSimCatalogo.validarTarea(tarea), bad = [];
+      errs.forEach(function (e) {
+        var m = { competencia: 'tk-comp', situacion: 'tk-text', limite: 'tk-lim' }[e];
+        if (m) bad.push(m);
+        var o = e.match(/^(opcion|puntaje)(\d)$/);
+        if (o) bad.push((o[1] === 'opcion' ? 'tk-o' : 'tk-s') + o[2]);
+      });
+      mark(bad);
+      if (bad.length) { flash(t('errFields'), false); return; }
+      try { store.agregarTarea(state.user, c.id, tarea); renderEditor(c.id, true); flash(t('tkAdded'), true); }
+      catch (e) { flash(errorText(e), false); }
+    });
+
+    view.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!guard()) return;
+        try { store.eliminarTarea(state.user, c.id, +b.getAttribute('data-del')); renderEditor(c.id, true); }
+        catch (e) { flash(errorText(e), false); }
+      });
+    });
+    view.querySelectorAll('[data-pub]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!guard()) return;
+        try { store.publicar(state.user, c.id); renderAdmin(t('pubOk'), true); }
+        catch (e) { flash(errorText(e), false); toTop(); }
+      });
+    });
+    view.querySelectorAll('[data-unpub]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!guard()) return;
+        store.despublicar(state.user, c.id); renderAdmin(t('unpubOk'), true);
+      });
+    });
+  }
+
+  // ================= Profesor del Colegio Max Planck (HU18, RF-28 a RF-30) =================
+  var filters = { career: '', level: '', q: '' };
+
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString(lang() === 'en' ? 'en-US' : 'es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+  function levelKey(n) { return LEVEL_KEY[n] || n; }
+
+  function renderTeacher() {
+    if (!isTeacher()) { renderCatalog(); return; }
+    clearInterval(timerId);
+    state.phase = 'teacher';
+    var all = results.lista(state.user);
+    var careers = {};
+    all.forEach(function (r) { careers[r.carreraId] = r.carrera; });
+    var count = {};
+    all.forEach(function (r) { count[r.carreraId] = (count[r.carreraId] || 0) + 1; });
+    var top = Object.keys(count).sort(function (a, b) { return count[b] - count[a]; })[0];
+    var students = {};
+    all.forEach(function (r) { students[(r.correo || r.estudiante).toLowerCase()] = 1; });
+    var high = all.filter(function (r) { return r.nivel === 'alta'; }).length;
+
+    var q = filters.q.toLowerCase();
+    var rows = all.filter(function (r) {
+      return (!filters.career || r.carreraId === filters.career) && (!filters.level || r.nivel === filters.level) &&
+        (!q || (r.estudiante + ' ' + r.correo).toLowerCase().indexOf(q) >= 0);
+    });
+    var log = results.bitacora(state.user);
+
+    view.innerHTML = '<h2>' + esc(t('thTitle', { colegio: state.user.colegio })) + '</h2><p class="app-lead">' + esc(t('thLead')) + '</p>' +
+      '<div class="th-kpis">' +
+      kpi(t('kSims'), all.length) + kpi(t('kStudents'), Object.keys(students).length) +
+      kpi(t('kHigh'), all.length ? Math.round(high / all.length * 100) + ' %' : '0 %') + kpi(t('kTop'), top ? L(careers[top]) : t('none2')) + '</div>' +
+      '<div class="card th-table-card"><div class="th-filters">' +
+      '<div class="adm-field"><label for="th-career">' + esc(t('fCareer')) + '</label><select id="th-career"><option value="">' + esc(t('fAll')) + '</option>' +
+      Object.keys(careers).map(function (id) { return '<option value="' + esc(id) + '"' + (filters.career === id ? ' selected' : '') + '>' + esc(L(careers[id])) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="adm-field"><label for="th-level">' + esc(t('fLevel')) + '</label><select id="th-level"><option value="">' + esc(t('fAllLevels')) + '</option>' +
+      ['alta', 'media', 'baja'].map(function (n) { return '<option value="' + n + '"' + (filters.level === n ? ' selected' : '') + '>' + esc(t(levelKey(n))) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="adm-field th-search"><label for="th-q">' + esc(t('fSearch')) + '</label><input id="th-q" type="search" placeholder="' + esc(t('fSearchPh')) + '" value="' + esc(filters.q) + '"></div></div>' +
+      '<div class="th-scroll"><table class="th-table"><thead><tr><th scope="col">' + esc(t('cStudent')) + '</th><th scope="col">' + esc(t('cCareer')) + '</th><th scope="col">' +
+      esc(t('cAff')) + '</th><th scope="col">' + esc(t('cDate')) + '</th><th scope="col">' + esc(t('cAction')) + '</th></tr></thead><tbody id="th-rows">' +
+      (rows.length ? rows.map(function (r) {
+        return '<tr data-result="' + esc(r.id) + '"><td><strong>' + esc(r.estudiante) + '</strong>' + (r.ejemplo ? ' <span class="state base">' + esc(t('sample')) + '</span>' : '') +
+          '<br><span class="muted">' + esc(r.correo) + '</span></td><td>' + esc(L(r.carrera)) + '</td>' +
+          '<td><span class="badge lvl-' + levelKey(r.nivel) + '">' + esc(t(levelKey(r.nivel))) + ' · ' + r.a + '</span></td>' +
+          '<td>' + esc(fmtDate(r.fecha)) + '</td><td><button class="linklike" data-report="' + esc(r.id) + '">' + esc(t('viewReport')) + '</button></td></tr>';
+      }).join('') : '<tr><td colspan="5" class="muted">' + esc(t('noRows')) + '</td></tr>') +
+      '</tbody></table></div><p class="muted th-note">' + esc(t('thNote')) + '</p></div>' +
+      '<details class="card th-log"><summary>' + esc(t('logTitle', { n: log.length })) + '</summary>' +
+      (log.length ? '<ul>' + log.slice(0, 20).map(function (x) {
+        return '<li>' + esc(t('logRow', { fecha: new Date(x.fecha).toLocaleString(lang() === 'en' ? 'en-US' : 'es-PE'), estudiante: x.estudiante, carrera: L(x.carrera) })) + '</li>';
+      }).join('') + '</ul>' : '<p class="muted">' + esc(t('logEmpty')) + '</p>') + '</details>' +
+      '<p class="adm-reset"><button class="linklike" id="th-clear">' + esc(t('clear')) + '</button></p>';
+
+    document.getElementById('th-career').addEventListener('change', function (e) { filters.career = e.target.value; renderTeacher(); });
+    document.getElementById('th-level').addEventListener('change', function (e) { filters.level = e.target.value; renderTeacher(); });
+    var qi = document.getElementById('th-q');
+    qi.addEventListener('input', function (e) {
+      filters.q = e.target.value; var pos = e.target.selectionStart;
+      renderTeacher();
+      var n = document.getElementById('th-q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) { /* nada */ }
+    });
+    view.querySelectorAll('[data-report]').forEach(function (b) {
+      b.addEventListener('click', function () { renderReport(b.getAttribute('data-report')); });
+    });
+    var clear = document.getElementById('th-clear'), armed = false;
+    clear.addEventListener('click', function () {
+      if (!armed) { armed = true; clear.textContent = t('clearSure'); return; }
+      results.borrar(state.user); renderTeacher();
+    });
+  }
+
+  function kpi(label, value) {
+    return '<div class="card th-kpi"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>';
+  }
+
+  // Reporte en solo lectura: no tiene ningún control para cambiar el resultado.
+  function renderReport(id, again) {
+    if (!isTeacher()) { renderCatalog(); return; }
+    state.phase = 'teacherReport';
+    state.reportId = id;
+    toTop();
+    var r = again ? results.lista(state.user).filter(function (x) { return x.id === id; })[0] : results.abrirReporte(state.user, id);
+    var lv = levelKey(r.nivel), R = 54, Cc = 2 * Math.PI * R, off = Cc * (1 - r.a / 100);
+    function list(arr) { return arr.length ? '<ul>' + arr.map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join('') + '</ul>' : '<p>' + esc(t('none')) + '</p>'; }
+    view.innerHTML = '<p><button class="linklike" id="rep-back">← ' + esc(t('repBack')) + '</button></p>' +
+      '<h2 id="rep-title">' + esc(t('repTitle', { estudiante: r.estudiante })) + '</h2>' +
+      '<p class="app-lead">' + esc(t('repMeta', { carrera: L(r.carrera), fecha: fmtDate(r.fecha) })) + '</p>' +
+      '<div class="app-result"><div class="card app-score">' +
+      '<svg viewBox="0 0 140 140" class="app-donut" role="img" aria-label="' + esc(t('affinity')) + ' ' + r.a + '">' +
+      '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="#E8EBF6" stroke-width="14"/>' +
+      '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="#FFB547" stroke-width="14" stroke-linecap="round" stroke-dasharray="' +
+      Cc.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 70 70)"/>' +
+      '<text x="70" y="78" text-anchor="middle" font-size="28" font-weight="800" fill="#1D2433">' + r.a + '</text></svg>' +
+      '<p class="app-score-label">' + esc(t('affinity')) + '</p><span class="badge lvl-' + lv + '">' + esc(t('level')) + ': ' + esc(t(lv)) + '</span></div>' +
+      '<div class="card app-detail">' +
+      '<div class="meter"><span>' + esc(t('perf')) + '</span><span class="bar"><i style="width:' + r.d + '%"></i></span><span>' + r.d + '</span></div>' +
+      '<div class="meter"><span>' + esc(t('interest')) + '</span><span class="bar"><i class="amber" style="width:' + r.i + '%"></i></span><span>' + r.i + '</span></div>' +
+      '<p class="formula">' + esc(t('formula', { al: r.alfa, be: A.redondear(1 - r.alfa, 2), d: r.d, i: r.i, a: r.a })) + '</p>' +
+      '<div class="app-sd"><div><h3>' + esc(t('strengths')) + '</h3>' + list(r.fortalezas) + '</div><div><h3>' + esc(t('difficulties')) + '</h3>' + list(r.dificultades) + '</div></div>' +
+      '<p class="note">' + esc(t('notice')) + '</p></div></div>' +
+      '<div class="ok-actions"><button class="btn btn-ghost" id="rep-print">' + esc(t('print')) + '</button></div>';
+    document.getElementById('rep-back').addEventListener('click', renderTeacher);
+    document.getElementById('rep-print').addEventListener('click', function () { window.print(); });
+  }
+
+  function rerender() {
+    if (!app || app.hidden) return;
+    renderHeader();
+    if (state.phase === 'catalog') renderCatalog();
+    else if (state.phase === 'tutorial') renderTutorial();
+    else if (state.phase === 'task') renderTask(false);
+    else if (state.phase === 'like') renderLike();
+    else if (state.phase === 'result') renderResult();
+    else if (state.phase === 'admin') renderAdmin();
+    else if (state.phase === 'adminEdit') renderEditor(state.editId, true);
+    else if (state.phase === 'teacher') renderTeacher();
+    else if (state.phase === 'teacherReport') renderReport(state.reportId, true);
+  }
+
+  function open(user) {
+    app = document.getElementById('app');
+    view = document.getElementById('app-view');
+    who = document.getElementById('app-who');
+    sub = document.getElementById('app-sub');
+    // El rol viene de la cuenta (HU02): main.js solo pasa rol 'admin' con las credenciales del administrador.
+    var rol = user.rol === 'admin' || user.rol === 'profesor' ? user.rol : 'estudiante';
+    state.user = { nombre: user.nombre || 'Estudiante', colegio: user.colegio || 'Colegio demo', correo: user.correo || '', rol: rol };
+    state.history = {};
+    app.hidden = false;
+    document.body.classList.add('app-open');
+    renderHeader();
+    if (isAdmin()) renderAdmin(); else if (isTeacher()) renderTeacher(); else renderCatalog();
+    window.scrollTo(0, 0);
+    app.focus();
+  }
+
+  function close() {
+    clearInterval(timerId);
+    if (app) app.hidden = true;
+    document.body.classList.remove('app-open');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var exit = document.getElementById('app-exit');
+    if (exit) exit.addEventListener('click', close);
+  });
+  document.addEventListener('vocasim:lang', rerender);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && app && !app.hidden && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName)) close();
+  });
+
+  window.VocaSimDemo = {
+    open: open, close: close,
+    // Solo para las pruebas de integración: permite simular el paso del tiempo.
+    setClock: function (fn) { clock = fn || function () { return Date.now(); }; },
+    state: function () { return state; },
+    catalogo: function () { return store; },
+    resultados: function () { return results; }
+  };
+})();
+
+</script>
+</body>
+</html>

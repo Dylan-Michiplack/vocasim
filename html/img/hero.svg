@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-labelledby="t d">
+  <title id="t">Simulación 2D de VocaSim</title>
+  <desc id="d">Ventana de una simulación con una oficina en 2D, una tarea con opciones y el índice de afinidad.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EDFF"/><stop offset="1" stop-color="#F8F9FF"/></linearGradient>
+  </defs>
+  <rect x="10" y="20" width="400" height="300" rx="18" fill="#FFFFFF" stroke="#D7DCF0" stroke-width="2"/>
+  <rect x="10" y="20" width="400" height="40" rx="18" fill="#3B4CCA"/>
+  <rect x="10" y="44" width="400" height="16" fill="#3B4CCA"/>
+  <circle cx="34" cy="40" r="6" fill="#FFB547"/><circle cx="54" cy="40" r="6" fill="#FFFFFF" opacity=".7"/><circle cx="74" cy="40" r="6" fill="#FFFFFF" opacity=".4"/>
+  <text x="96" y="45" font-family="Segoe UI, Arial" font-size="14" fill="#FFFFFF" font-weight="600">Tarea 3 de 6 · Ingeniería de Software</text>
+  <rect x="28" y="76" width="220" height="226" rx="10" fill="url(#sky)"/>
+  <!-- escritorio 2D -->
+  <rect x="40" y="232" width="196" height="12" rx="4" fill="#8B93B8"/>
+  <rect x="70" y="170" width="92" height="62" rx="6" fill="#1D2433"/>
+  <rect x="76" y="176" width="80" height="44" rx="3" fill="#5D6BE0"/>
+  <path d="M84 206 l14 -14 l12 10 l18 -18" fill="none" stroke="#FFB547" stroke-width="3" stroke-linecap="round"/>
+  <rect x="108" y="232" width="16" height="10" fill="#1D2433"/>
+  <rect x="176" y="196" width="40" height="36" rx="6" fill="#FFB547"/>
+  <rect x="182" y="202" width="28" height="4" rx="2" fill="#FFFFFF"/><rect x="182" y="210" width="20" height="4" rx="2" fill="#FFFFFF"/>
+  <circle cx="200" cy="120" r="18" fill="#F2C6A0"/><rect x="182" y="138" width="36" height="46" rx="12" fill="#3B4CCA"/>
+  <rect x="44" y="96" width="70" height="44" rx="6" fill="#FFFFFF" stroke="#D7DCF0"/>
+  <rect x="52" y="106" width="40" height="5" rx="2" fill="#C5CAE9"/><rect x="52" y="116" width="54" height="5" rx="2" fill="#C5CAE9"/><rect x="52" y="126" width="30" height="5" rx="2" fill="#FFB547"/>
+  <!-- panel de tarea -->
+  <text x="264" y="92" font-family="Segoe UI, Arial" font-size="13" fill="#1D2433" font-weight="700">Un cliente reporta un error</text>
+  <text x="264" y="110" font-family="Segoe UI, Arial" font-size="12" fill="#4A5170">¿Qué haces primero?</text>
+  <rect x="262" y="122" width="132" height="34" rx="8" fill="#F6F8FC" stroke="#D7DCF0"/>
+  <rect x="262" y="164" width="132" height="34" rx="8" fill="#E9EDFF" stroke="#3B4CCA" stroke-width="2"/>
+  <rect x="262" y="206" width="132" height="34" rx="8" fill="#F6F8FC" stroke="#D7DCF0"/>
+  <circle cx="278" cy="139" r="6" fill="none" stroke="#8B93B8" stroke-width="2"/><circle cx="278" cy="181" r="6" fill="#3B4CCA"/><circle cx="278" cy="223" r="6" fill="none" stroke="#8B93B8" stroke-width="2"/>
+  <rect x="292" y="136" width="88" height="6" rx="3" fill="#C5CAE9"/><rect x="292" y="178" width="92" height="6" rx="3" fill="#7986CB"/><rect x="292" y="220" width="76" height="6" rx="3" fill="#C5CAE9"/>
+  <rect x="262" y="256" width="132" height="34" rx="17" fill="#3B4CCA"/>
+  <text x="328" y="278" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#FFFFFF" font-weight="600">Confirmar</text>
+  <!-- tarjeta afinidad -->
+  <rect x="300" y="250" width="250" height="160" rx="18" fill="#1D2433"/>
+  <text x="324" y="284" font-family="Segoe UI, Arial" font-size="13" fill="#C5CAE9">Índice de afinidad</text>
+  <circle cx="370" cy="344" r="40" fill="none" stroke="#39406A" stroke-width="10"/>
+  <circle cx="370" cy="344" r="40" fill="none" stroke="#FFB547" stroke-width="10" stroke-dasharray="207 251" stroke-linecap="round" transform="rotate(-90 370 344)"/>
+  <text x="370" y="350" text-anchor="middle" font-family="Segoe UI, Arial" font-size="20" fill="#FFFFFF" font-weight="700">82.5</text>
+  <text x="430" y="320" font-family="Segoe UI, Arial" font-size="11" fill="#C5CAE9">Desempeño</text>
+  <rect x="430" y="326" width="100" height="8" rx="4" fill="#39406A"/><rect x="430" y="326" width="88" height="8" rx="4" fill="#7C8CFF"/>
+  <text x="430" y="352" font-family="Segoe UI, Arial" font-size="11" fill="#C5CAE9">Interés</text>
+  <rect x="430" y="358" width="100" height="8" rx="4" fill="#39406A"/><rect x="430" y="358" width="75" height="8" rx="4" fill="#FFB547"/>
+  <rect x="430" y="376" width="72" height="20" rx="10" fill="#2E7D32"/>
+  <text x="466" y="390" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#FFFFFF" font-weight="700">ALTA</text>
+</svg>

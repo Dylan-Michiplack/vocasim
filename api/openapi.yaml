@@ -1,0 +1,380 @@
+openapi: 3.0.3
+info:
+  title: VocaSim API
+  version: 1.0.0
+  description: |
+    Contrato REST de VocaSim expuesto a través del API Gateway (Spring Cloud Gateway).
+    Todas las rutas, salvo /auth/sesiones y POST /usuarios/estudiantes, requieren un token JWT (Bearer).
+    Las respuestas de error siguen el formato Problem Details (RFC 7807). El idioma se elige con el
+    encabezado Accept-Language (es-419 o en-US).
+servers:
+  - url: https://api.vocasim.edusim.tech/v1
+tags:
+  - name: Autenticación
+  - name: Usuarios
+  - name: Instituciones
+  - name: Tutor
+  - name: Catálogo
+  - name: Simulaciones
+  - name: Resultados
+security:
+  - bearerAuth: []
+paths:
+  /auth/sesiones:
+    post:
+      tags: [Autenticación]
+      summary: Iniciar sesión (HU02, RF-05)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Credenciales' }
+      responses:
+        '201': { description: Sesión creada, content: { application/json: { schema: { $ref: '#/components/schemas/Sesion' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '423': { description: Cuenta bloqueada por 5 minutos tras 3 intentos fallidos (RNF-09) }
+    delete:
+      tags: [Autenticación]
+      summary: Cerrar sesión (RF-06)
+      responses:
+        '204': { description: Sesión cerrada }
+  /auth/restablecimientos:
+    post:
+      tags: [Autenticación]
+      summary: Solicitar el enlace de restablecimiento de contraseña (HU03, RF-07)
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { correo: { type: string, format: email } }, required: [correo] }
+      responses:
+        '202': { description: Si el correo existe, se envía un enlace válido por 30 minutos }
+  /usuarios/estudiantes:
+    post:
+      tags: [Usuarios]
+      summary: Registrar un estudiante (HU01, RF-01 a RF-04)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegistroEstudiante' }
+      responses:
+        '201': { description: Cuenta creada (ACTIVA o PENDIENTE_CONSENTIMIENTO si tiene menos de 14 años), content: { application/json: { schema: { $ref: '#/components/schemas/Usuario' } } } }
+        '409': { description: El correo ya está registrado }
+        '422': { description: Código de colegio inexistente o con suscripción vencida }
+  /usuarios/yo:
+    get:
+      tags: [Usuarios]
+      summary: Consultar mi perfil (HU04)
+      responses:
+        '200': { description: Perfil, content: { application/json: { schema: { $ref: '#/components/schemas/Usuario' } } } }
+    patch:
+      tags: [Usuarios]
+      summary: Actualizar mis datos e idioma (RF-08)
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { nombres: { type: string }, apellidos: { type: string }, idioma: { type: string, enum: [es-419, en-US] } } }
+      responses:
+        '200': { description: Perfil actualizado }
+    delete:
+      tags: [Usuarios]
+      summary: Solicitar la eliminación de mi cuenta (HU05, RF-09)
+      responses:
+        '202': { description: Solicitud de eliminación registrada }
+  /usuarios/yo/datos:
+    get:
+      tags: [Usuarios]
+      summary: Descargar mis datos personales y resultados (HU05, RF-09)
+      responses:
+        '200': { description: Archivo JSON con los datos del titular }
+  /colegios:
+    get:
+      tags: [Instituciones]
+      summary: Listar colegios (HU25)
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Lista de colegios, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Colegio' } } } } }
+    post:
+      tags: [Instituciones]
+      summary: Registrar un colegio; el código se genera automáticamente (RF-38)
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NuevoColegio' }
+      responses:
+        '201': { description: Colegio creado, content: { application/json: { schema: { $ref: '#/components/schemas/Colegio' } } } }
+  /universidades:
+    post:
+      tags: [Instituciones]
+      summary: Registrar una universidad en convenio (RF-39)
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { nombre: { type: string }, finConvenio: { type: string, format: date } }, required: [nombre, finConvenio] }
+      responses:
+        '201': { description: Universidad creada }
+  /cuentas-institucionales:
+    post:
+      tags: [Instituciones]
+      summary: Invitar a un tutor o administrador de universidad (HU26, RF-40)
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { correo: { type: string, format: email }, rol: { type: string, enum: [TUTOR, ADMIN_UNIVERSIDAD] }, institucionId: { type: integer } }, required: [correo, rol, institucionId] }
+      responses:
+        '202': { description: Invitación enviada por correo }
+  /cuentas-institucionales/{id}/estado:
+    put:
+      tags: [Instituciones]
+      summary: Desactivar o reactivar una cuenta institucional (RF-40)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { estado: { type: string, enum: [ACTIVA, DESACTIVADA] } } }
+      responses:
+        '200': { description: Estado actualizado }
+  /consentimientos:
+    post:
+      tags: [Tutor]
+      summary: Registrar el consentimiento del apoderado y activar la cuenta (HU21, RF-33)
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { estudianteId: { type: integer }, fecha: { type: string, format: date }, medioVerificacion: { type: string } }, required: [estudianteId, fecha, medioVerificacion] }
+      responses:
+        '201': { description: Consentimiento registrado; la cuenta pasa a ACTIVA }
+  /asignaciones:
+    post:
+      tags: [Tutor]
+      summary: Asignar una carrera a una sección con fecha límite (HU19, RF-31)
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { carreraId: { type: integer }, grado: { type: string }, seccion: { type: string }, fechaLimite: { type: string, format: date } }, required: [carreraId, grado, seccion, fechaLimite] }
+      responses:
+        '201': { description: Asignación creada }
+  /carreras:
+    get:
+      tags: [Catálogo]
+      summary: Listar carreras publicadas con búsqueda y filtro (HU06, RF-10, RF-11)
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: area, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, default: 12 } }
+      responses:
+        '200': { description: Página de carreras, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CarreraResumen' } } } } }
+    post:
+      tags: [Catálogo]
+      summary: Registrar una carrera como borrador (HU22, RF-34)
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NuevaCarrera' }
+      responses:
+        '201': { description: Carrera creada en estado borrador }
+  /carreras/{id}:
+    get:
+      tags: [Catálogo]
+      summary: Ver el detalle de una carrera (HU07, RF-12)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Detalle con competencias y escenarios }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Catálogo]
+      summary: Editar una carrera (HU23, RF-36)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Carrera actualizada }
+  /carreras/{id}/publicacion:
+    put:
+      tags: [Catálogo]
+      summary: Publicar una carrera (RF-35 valida escenarios y tareas completas)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Carrera publicada }
+        '422': { description: La carrera no tiene un escenario con todas sus tareas completas }
+    delete:
+      tags: [Catálogo]
+      summary: Despublicar una carrera sin perder los resultados históricos (RF-36)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '204': { description: Carrera despublicada }
+  /carreras/{id}/escenario:
+    get:
+      tags: [Catálogo]
+      summary: Obtener el escenario, las tareas y el perfil de evaluación (uso interno de MS Simulación)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Escenario con tareas ordenadas y perfil de evaluación }
+  /carreras/{id}/estadisticas:
+    get:
+      tags: [Catálogo]
+      summary: Estadísticas anónimas de una carrera para la universidad (HU24, RF-37)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Número de simulaciones y distribución de niveles de afinidad, sin datos personales }
+        '403': { description: La carrera no pertenece a la universidad del administrador autenticado }
+  /simulaciones:
+    post:
+      tags: [Simulaciones]
+      summary: Crear una simulación para la carrera elegida (HU08, RF-13)
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { carreraId: { type: integer } }, required: [carreraId] }
+      responses:
+        '201': { description: Simulación creada, content: { application/json: { schema: { $ref: '#/components/schemas/Simulacion' } } } }
+  /simulaciones/{id}/decisiones:
+    post:
+      tags: [Simulaciones]
+      summary: Registrar la decisión de una tarea y la valoración de interés (HU10 a HU12, RF-16 a RF-19)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NuevaDecision' }
+      responses:
+        '201': { description: Decisión registrada; devuelve la siguiente tarea o indica que no quedan tareas }
+        '409': { description: La simulación no está EN_CURSO }
+  /simulaciones/{id}/pausa:
+    put:
+      tags: [Simulaciones]
+      summary: Pausar la simulación (HU13, RF-20)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Simulación en pausa }
+    delete:
+      tags: [Simulaciones]
+      summary: Reanudar la simulación (RF-20)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Simulación reanudada desde la última tarea confirmada }
+  /simulaciones/{id}/finalizacion:
+    post:
+      tags: [Simulaciones]
+      summary: Finalizar y calcular el índice de afinidad (HU14, RF-21 a RF-23)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Resultado de afinidad, content: { application/json: { schema: { $ref: '#/components/schemas/ResultadoAfinidad' } } } }
+  /resultados/{id}/reporte:
+    get:
+      tags: [Resultados]
+      summary: Descargar el reporte de fortalezas y dificultades (HU15, RF-25, RF-26)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Reporte en PDF, content: { application/pdf: { schema: { type: string, format: binary } } } }
+  /estudiantes/yo/simulaciones:
+    get:
+      tags: [Resultados]
+      summary: Historial del estudiante y comparación entre carreras (HU16, RF-27)
+      responses:
+        '200': { description: Simulaciones con sus índices }
+  /estudiantes/yo/recomendaciones:
+    get:
+      tags: [Resultados]
+      summary: Sugerencias de carreras afines según el resultado (HU17, RF-28)
+      responses:
+        '200': { description: Carreras sugeridas de la misma área }
+  /colegios/{id}/resultados:
+    get:
+      tags: [Resultados]
+      summary: Resultados de los estudiantes del colegio del tutor (HU18, RF-29); el acceso queda en la bitácora (RNF-11)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: grado, in: query, schema: { type: string } }
+        - { name: seccion, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Vista de lectura con la última carrera simulada y el nivel de afinidad }
+        '403': { description: El colegio no corresponde al tutor autenticado (RNF-10) }
+  /colegios/{id}/indicadores:
+    get:
+      tags: [Resultados]
+      summary: Indicadores agregados de una sección (HU20, RF-32)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: seccion, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Porcentaje de simulaciones completadas y distribución de niveles de afinidad }
+        '403': { description: El colegio no corresponde al tutor autenticado (RNF-10) }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Error:
+      description: Error con formato Problem Details
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problema' }
+  schemas:
+    Problema:
+      type: object
+      properties: { type: { type: string }, title: { type: string }, status: { type: integer }, detail: { type: string } }
+    Credenciales:
+      type: object
+      required: [correo, contrasena]
+      properties: { correo: { type: string, format: email }, contrasena: { type: string, format: password } }
+    Sesion:
+      type: object
+      properties: { token: { type: string }, rol: { type: string, enum: [ESTUDIANTE, TUTOR, ADMIN_UNIVERSIDAD, ADMIN_PLATAFORMA] }, expiraEn: { type: integer, description: segundos } }
+    RegistroEstudiante:
+      type: object
+      required: [nombres, apellidos, correo, contrasena, fechaNacimiento, grado, seccion, codigoColegio, aceptaTerminos, versionTerminos]
+      properties:
+        nombres: { type: string }
+        apellidos: { type: string }
+        correo: { type: string, format: email }
+        contrasena: { type: string, format: password, minLength: 8, description: Letras y números }
+        fechaNacimiento: { type: string, format: date }
+        grado: { type: string, enum: ['4.º', '5.º'] }
+        seccion: { type: string }
+        codigoColegio: { type: string, example: COL-0452 }
+        aceptaTerminos: { type: boolean }
+        versionTerminos: { type: string, example: '1.0' }
+    Usuario:
+      type: object
+      properties: { id: { type: integer }, nombres: { type: string }, apellidos: { type: string }, correo: { type: string }, rol: { type: string }, estado: { type: string, enum: [PENDIENTE_CONSENTIMIENTO, ACTIVA, BLOQUEADA, DESACTIVADA] }, idioma: { type: string } }
+    NuevoColegio:
+      type: object
+      required: [nombre, tipo, inicioSuscripcion, finSuscripcion]
+      properties: { nombre: { type: string }, tipo: { type: string, enum: [PUBLICO, PRIVADO] }, inicioSuscripcion: { type: string, format: date }, finSuscripcion: { type: string, format: date } }
+    Colegio:
+      allOf:
+        - $ref: '#/components/schemas/NuevoColegio'
+        - type: object
+          properties: { id: { type: integer }, codigo: { type: string, example: COL-0452 }, suscripcionVigente: { type: boolean } }
+    CarreraResumen:
+      type: object
+      properties: { id: { type: integer }, nombre: { type: string }, area: { type: string }, imagenUrl: { type: string }, duracionEstimadaMin: { type: integer } }
+    NuevaCarrera:
+      type: object
+      required: [nombre, area, descripcion]
+      properties: { nombre: { type: string }, area: { type: string }, descripcion: { type: string }, duracionEstimadaMin: { type: integer } }
+    Simulacion:
+      type: object
+      properties: { id: { type: integer }, carreraId: { type: integer }, estado: { type: string, enum: [CREADA, CARGANDO, ERROR_CARGA, EN_TUTORIAL, EN_CURSO, PAUSADA, EVALUANDO, FINALIZADA, ABANDONADA] }, indiceTareaActual: { type: integer }, mostrarTutorial: { type: boolean }, escenarioUrl: { type: string } }
+    NuevaDecision:
+      type: object
+      required: [tareaId, respuesta, tiempoRespuestaSeg, valoracionInteres]
+      properties: { tareaId: { type: integer }, respuesta: { type: string, description: 'Opción elegida, elementos marcados o zonas de destino, según el tipo de tarea' }, tiempoRespuestaSeg: { type: integer }, valoracionInteres: { type: integer, minimum: 1, maximum: 5 } }
+    ResultadoAfinidad:
+      type: object
+      properties: { indiceDesempeno: { type: number, example: 87.5 }, indiceInteres: { type: number, example: 75.0 }, indiceAfinidad: { type: number, example: 82.5 }, nivel: { type: string, enum: [ALTA, MEDIA, BAJA] }, aviso: { type: string } }
