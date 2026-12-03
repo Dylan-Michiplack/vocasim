@@ -1,4 +1,4 @@
-# VocaSim – Artefactos del Avance 4 (TB4)
+# VocaSim – Artefactos del Trabajo Final (TF)
 
 Para ver la landing y los prototipos, descargar el repositorio (**Code › Download ZIP**) y extraerlo antes de abrir los `.html`; si se abren desde dentro del .zip, el navegador no encuentra los estilos ni los scripts.
 
